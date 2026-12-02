@@ -1,0 +1,93 @@
+/* Hallmark v2.0.0 | The Living Dossier by request | Devvit inline and expanded playtest */
+/* Local critique: inline focus and fit checked at seven widths. */
+:root {
+  --paper: #eee8db;
+  --ink: #171a1c;
+  --secondary: #524739;
+  --brass: #786441;
+  --focus: #9a342b;
+  --display: Georgia, serif;
+  --body: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.5 var(--body);
+}
+
+html, body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+.dossier {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-inline-size: 36rem;
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+.cover {
+  display: grid;
+  min-block-size: 100svh;
+  place-items: center;
+  padding-block: 1.125rem;
+}
+
+.cover-inner {
+  inline-size: 100%;
+  border-block: 1px solid var(--brass);
+  padding-block: 1rem;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.wordmark img {
+  flex: none;
+  inline-size: clamp(2rem, 6vw, 3rem);
+  block-size: auto;
+}
+
+h1 {
+  min-width: 0;
+  margin: 0;
+  font: 400 clamp(2.1rem, 8vw, 4rem) / 1.02 var(--display);
+  overflow-wrap: break-word;
+}
+
+p {
+  max-inline-size: 36ch;
+  color: var(--secondary);
+}
+
+button {
+  min-block-size: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 650 1rem/1.2 var(--body);
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.secondary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button + .secondary {
+  margin-inline-start: 0.5rem;
+}

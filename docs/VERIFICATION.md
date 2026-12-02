@@ -1,0 +1,25 @@
+# Verification
+
+Statuses are **VERIFIED** when tested successfully, **IMPLEMENTED** when code exists and testing remains, **BLOCKED** when external access or action is required, **DEFERRED** when intentionally postponed with reason, and **FAILED** when tested unsuccessfully.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Existing repository | VERIFIED | `git status --short --branch`, `git remote -v`, and `git log -5 --oneline` showed the original `main`, the intended GitHub origin and initial commit `962ee81` |
+| GitHub origin and CLI authentication | VERIFIED | Network-enabled `git ls-remote origin HEAD`, `gh repo view`, and `gh auth status` confirmed the public repository, default branch and authenticated account |
+| Supported Node.js | VERIFIED | `node -v` returned v24.22.2. [Reddit quickstart](https://developers.reddit.com/docs/quickstart) requires 24.18.0 or newer |
+| Devvit registry version | VERIFIED | `npm view devvit version` returned 0.15.6 on 2026-12-02 |
+| Official deadline | VERIFIED | December 8 at 18:00 PST. [Devpost dates](https://redditgameofday2026.devpost.com/details/dates) |
+| Reddit CLI authentication and existing app association | VERIFIED | `npx devvit whoami` confirmed the owner-authorized account and `npx devvit list apps` returned its existing `faultline-game` registration |
+| Devvit development installation | VERIFIED | `npx devvit playtest` reported Playtest ready for [r/faultline_game_dev](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game) and version `v0.0.1.1` |
+| Hosted post creation and installation storage | VERIFIED | Devvit logs showed the installation trigger completed Redis reservation, post creation and post mapping for [Faultline · Playtest](https://www.reddit.com/r/faultline_game_dev/comments/1yb947r/?playtest=faultline-game) |
+| Local build and lint | VERIFIED | `npm run test:types`, `npm run lint -- --max-warnings 0`, and `npm run build` exited successfully. Built client HTML and CommonJS server match `devvit.json`. Published bundle directories contained no source maps |
+| Local browser states | VERIFIED | Chromium checked seven viewport widths, keyboard focus, logo load and inline fit. Fixture responses exercised the saved, retry, signed-out and reload states under reduced-motion settings |
+| Production dependency audit | VERIFIED | `npm audit --omit=dev` returned zero vulnerabilities after classifying the Devvit CLI as a development dependency |
+| Full development dependency audit | FAILED | Full audit reported 15 advisories in the CLI and lint dependency trees, including four high. Reassess tooling updates before release |
+| Live signed-in Interactive Post and persistent user marker | BLOCKED | Waiting for a signed-in Reddit browser to save the marker and reopen the hosted post |
+
+## Local visual evidence
+
+[Phone](../verification/phase-0/inline-390.png) · [Tablet](../verification/phase-0/inline-768.png) · [Desktop](../verification/phase-0/inline-1440.png) · [Expanded retry](../verification/phase-0/expanded-error-390.png) · [Expanded saved](../verification/phase-0/expanded-saved-390.png)
+
+The captured UI is built Faultline client code. Expanded captures used a local fixture for API responses. They establish local presentation and do not establish Reddit or Redis behavior.

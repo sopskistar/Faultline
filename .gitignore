@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# One Lie owner-only content and Devvit authentication
+/private/
+/docs/MASTER_BUILD_BRIEF.md
+/src/server/cases/generated/
+.devvit/
+/verification/private/
