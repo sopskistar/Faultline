@@ -12,7 +12,7 @@
 
 **Decisions.** The public repo and local path retain the original name. The privately stored brief contains the provisional flagship solution and is excluded from Git. Devvit identifies the existing app through `devvit.json` and the authenticated account. No initialization command was necessary. See [decisions](DECISIONS.md).
 
-**Latest relevant Git checkpoint.** Run `git log -1 --format='%h %s' -- docs/PROGRESS.md` to identify the commit that last updated this record. The Phase 0 work began at `962ee81`.
+**Latest relevant Git checkpoint.** `44064a0` is the hosted playtest source baseline. GitHub confirmed the push to `main`. The Phase 0 work began at `962ee81`.
 
 **Next steps.** Complete the authorized Reddit check-in and record the live result. Then implement the typed case engine, audit the flagship mystery and verify distinct persistent evidence across two signed-in Reddit users.
 

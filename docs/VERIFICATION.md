@@ -12,6 +12,9 @@ Statuses are **VERIFIED** when tested successfully, **IMPLEMENTED** when code ex
 | Reddit CLI authentication and existing app association | VERIFIED | `npx devvit whoami` confirmed the owner-authorized account and `npx devvit list apps` returned its existing `faultline-game` registration |
 | Devvit development installation | VERIFIED | `npx devvit playtest` reported Playtest ready for [r/faultline_game_dev](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game) and version `v0.0.1.1` |
 | Hosted post creation and installation storage | VERIFIED | Devvit logs showed the installation trigger completed Redis reservation, post creation and post mapping for [Faultline · Playtest](https://www.reddit.com/r/faultline_game_dev/comments/1yb947r/?playtest=faultline-game) |
+| Listing route | VERIFIED | A signed-out HTTP request returned the [Devvit listing shell](https://developers.reddit.com/apps/faultline-game) with a header for the correct slug. Judge access to the game is a later verification item |
+| Public source checkpoint | VERIFIED | GitHub accepted the Phase 0 checkpoint `44064a0` on `main`. The full master brief and private content are ignored |
+| Faultline app icon export | VERIFIED | FFprobe confirmed PNG at 1024×1024. The rendered image was inspected locally |
 | Local build and lint | VERIFIED | `npm run test:types`, `npm run lint -- --max-warnings 0`, and `npm run build` exited successfully. Built client HTML and CommonJS server match `devvit.json`. Published bundle directories contained no source maps |
 | Local browser states | VERIFIED | Chromium checked seven viewport widths, keyboard focus, logo load and inline fit. Fixture responses exercised the saved, retry, signed-out and reload states under reduced-motion settings |
 | Production dependency audit | VERIFIED | `npm audit --omit=dev` returned zero vulnerabilities after classifying the Devvit CLI as a development dependency |
