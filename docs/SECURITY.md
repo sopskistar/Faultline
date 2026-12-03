@@ -1,0 +1,28 @@
+# Security and data practices
+
+## Gameplay boundaries
+
+Devvit supplies the authenticated user and post ID. Gameplay routes read the case mapping from installation-scoped Redis. A request can submit a bounded action for the current post. User identifiers, case versions and server timestamps are outside the action payload. Moderation endpoints check the caller's post-management permission. Client requests get private, no-store responses.
+
+The server projects only an assigned record, genuine community shares and eligible archive releases. The complete solution is sent after the server deadline, or after that player locks the separate practice verdict. Daily verdict and score persistence use watched Redis transactions. Local transaction tests verify conflict, retry and privacy logic using a purpose-built fixture. Live concurrent testing is tracked separately.
+
+The private pack and reasoning notes are ignored by Git. Vite imports the complete private pack only from the server catalog. Local validation verifies its count and integrity. Both build outputs omit source maps. The bundle inspection checks the server has the pack and the client lacks its answers. The browser has no direct access to the Redis keys.
+
+## Data and deletion
+
+Faultline retains Reddit IDs as installation-local lookup keys for player history. Its stored content is private assignments, structured board references, draft and locked verdicts, points, and discovery status. It stores no chat history, passwords, email, free-form theories, or externally tracked analytics. There is one structured player hash per site user, plus nonidentifying community totals. Rate-limit keys expire automatically.
+
+Profile management can erase a signed-in user's history. Clearing history during an entered active daily case becomes available after its deadline to prevent duplicate aggregate credit. For deleted Reddit accounts, contact the maintainer through the subreddit moderator team. Deletion operations must verify the request, remove the associated player hash in each installation, and avoid publishing the account ID. Phase 0 check-in markers expire in seven days.
+
+## Development-tool advisories
+
+On December 3, the original report was reproduced with **15 affected package entries** (four high, nine moderate, two low). Several entries were parent-package paths for the same underlying issue.
+
+| Underlying finding | Relevant attack surface | Mitigation |
+|---|---|---|
+| CLI Git implementation, `isomorphic-git` (high) | A developer who uses the CLI template initialization path on hostile repository content could encounter denial of service or unsafe local checkout writes. The application server and browser do no cloning. | Scoped the CLI to compatible `1.38.8`. Kept the official Devvit 0.15.6 version. |
+| CLI `ws` (high) | A hostile WebSocket peer could exhaust a development client's memory through the affected version. The deployed case routes have no direct WebSocket dependency. | Scoped the CLI to `8.23.0`. The hosted playtest upload and log stream worked with the replacement. |
+| Lint tooling `minimatch` (moderate) | Untrusted glob patterns or unusual inputs passed into the local tooling could hang or produce inaccurate escaping. Faultline lints fixed, repository-owned source paths. | Upgraded ESLint to `10.16.0` and typescript-eslint to `8.74.0`. Lint with zero warnings passed. |
+| `tmp@0.0.33` through the Devvit CLI's `inquirer → external-editor` | The editor helper can be exposed to unsafe temp-file/directory input. The documented paths require control over editor/temp-file settings or caller-supplied names. Faultline's normal playtest and upload commands never invoke the Inquirer external-editor prompt. | Retained the official CLI's pinned line. The available audit suggestion replaces Devvit with a different major, and a forced `tmp` 0.0-to-0.2 substitution crosses the wrapper's declared range. Treat untrusted dev shells and editor settings as outside this workflow. |
+
+Final audit after the compatible fixes showed **one high and four low development entries**. The high entry is the underlying `tmp` finding. The low entries are its parent dependency paths. `npm audit --omit=dev` returned **zero**. The Devvit CLI is a development dependency and does not enter either application bundle. [Git advisory](https://github.com/advisories/GHSA-pvh8-4vwp-j58p) · [WebSocket advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) · [Temporary-file advisory](https://github.com/advisories/GHSA-ph9p-34f9-6g65)

@@ -10,3 +10,7 @@
 | 2026-12-02 | Rename the product Faultline and use the owner-confirmed Devvit identifier `faultline-game` | The name and fractured-record motif express the contradiction mechanic. The GitHub origin and checkout remain `one-lie` |
 | 2026-12-02 | Use output-relative entry names in `devvit.json` | Devvit 0.15.6 CLI rejected source-relative entries even though the Vite build succeeded. The official starter's output-relative names resolve in both tools |
 | 2026-12-02 | Associate through `devvit.json` and the confirmed owner registration | The Devvit CLI listed the existing `faultline-game` slug, and playtest used it successfully without another initialization |
+| 2026-12-03 | Use independent UTC cases and an isolated practice session | A practice verdict reveals immediately and contributes no daily points, streak, or community outcome |
+| 2026-12-03 | Persist atomic, per-player assignments and evidence operations through the Devvit transaction API | Concurrent joins need distinct first assignments and retry-safe progress |
+| 2026-12-03 | Snapshot the ordered queue by case version and compress the first day's archive timing only when activated after midnight | The recurring boundary remains UTC, and initial solo players have time to investigate without receiving an already-open archive |
+| 2026-12-03 | Treat local and hosted gameplay evidence independently | Local fixtures exercise the code; signed-in participants establish the Reddit behavior |

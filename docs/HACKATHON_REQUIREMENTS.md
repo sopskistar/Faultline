@@ -6,18 +6,18 @@ Official schedule checked 2026-12-02. Submissions opened November 11, 2026 at no
 |---|---|---|
 | Entrant eligibility and English submission | Owner attestations and final English materials | BLOCKED — owner attestation belongs in the submission |
 | Original project or eligible substantial update during event, no prior Reddit hackathon win | Git history, owner confirmation and build records | Initial commit inspected |
-| Consistently installable Reddit game built using Devvit Interactive Posts | Hosted test version, genuine post and signed-in regular-user recording | The hosted technical build created a real test post. Signed-in browser proof and game implementation are pending |
-| Baseline viability and fit with required platform and challenge | One Reddit post showing the asymmetric daily game | Design only |
-| Delightful UX | First-session success and task completion | Planned |
-| Polish | Browser captures, accessibility checks, deployed-device QA and real reliability results | Planned |
-| Reddity | Two users share different evidence and discuss on the actual Reddit post | Planned |
-| Daily Content | Versioned case queue and hosted lifecycle/recovery evidence | Planned |
-| English feature description and detailed app-root README | Final text and README reviewed against live behavior | Planned |
+| Consistently installable Reddit game built using Devvit Interactive Posts | Hosted test version, genuine post and signed-in regular-user recording | The owner verified the signed-in technical post. A hosted gameplay build created collaboration and practice posts. Regular-user gameplay verification is pending |
+| Baseline viability and fit with required platform and challenge | One Reddit post showing the asymmetric daily game | Hosted collaboration post exists. Typed assignment and privacy tests pass locally |
+| Delightful UX | First-session success and task completion | Local practice completed under Playwright |
+| Polish | Browser captures, accessibility checks, deployed-device QA and real reliability results | Local visual QA inspected phone, tablet and desktop captures. Live gameplay-device audit pending |
+| Reddity | Two users share different evidence and discuss on the actual Reddit post | Hosted collaboration test available. Independent account participation pending |
+| Daily Content | Versioned case queue and hosted lifecycle/recovery evidence | 15 private daily mysteries structurally validated. Hosted scheduling entrypoint observed |
+| English feature description and detailed app-root README | Final text and README reviewed against live behavior | Detailed README and Devpost draft prepared. Live result claims remain gated |
 | Unique uploaded listing URL | Working app listing from the actual upload | The `faultline-game` registration and Devvit playtest version are verified. Public listing accessibility requires verification |
 | Demo link, accessible free public subreddit below 200 members and free judge access through judging | Subreddit and post URLs, member count, normal-user access check | Technical post created in r/faultline_game_dev. Public judge access and gameplay demo are pending |
-| Entrant-owned or licensed code, assets, SDKs, and data | License and provenance inventory, README credits and owner review | MIT root license present, asset inventory pending |
+| Entrant-owned or licensed code, assets, SDKs, and data | License and provenance inventory, README credits and owner review | MIT, starter notice and original asset inventory recorded |
 | Optional public repository | Accessible remote and final submitted commit | Remote configured, push unverified |
-| Optional public video | Under 60 seconds, genuine footage, public URL on an allowed host | Planned |
+| Optional public video | Under 60 seconds, genuine footage, public URL on an allowed host | Editable 57.5-second plan and rendered opening. Genuine host footage and public video remain pending |
 | Optional feedback / helper awards | Organizer's respective form and participation rules | DEFERRED — current effort is Best Daily Game |
 
 Devpost recognizes technical assistance subject to ownership and original creative work requirements. Preserve the owner's direction and provenance. The rules section reviewed does not explicitly address tool-specific generative AI treatment. Resolve any remaining material eligibility ambiguity with the organizer before submitting. The separate testing section recommends a public subreddit under 200 members, which is this project's target.

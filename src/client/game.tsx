@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { CaseView } from '../shared/case';
+import { requestCase } from './case-api';
+import { Investigation } from './investigation';
 import { createRoot } from 'react-dom/client';
 import type { PlaytestResponse, PlaytestState } from '../shared/playtest';
 import './styles.css';
@@ -74,5 +77,55 @@ export function Playtest() {
   );
 }
 
+export function Game() {
+  const [view, setView] = useState<CaseView | null>();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [clock, setClock] = useState(() => Date.now());
+  const [offset, setOffset] = useState(0);
+  const generation = useRef(0);
+
+  function accept(next: CaseView | null) {
+    setView(next);
+    if (next) setOffset(next.now - Date.now());
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    function refresh() {
+      const revision = generation.current;
+      void requestCase('state', undefined, controller.signal).then((next) => {
+        if (!controller.signal.aborted && generation.current === revision && revision % 2 === 0) accept(next);
+      }).catch(() => {
+        if (!controller.signal.aborted) setError('Reddit could not load this case. Try again.');
+      });
+    }
+    refresh();
+    const polling = setInterval(() => { if (!document.hidden) refresh(); }, 7000);
+    const timer = setInterval(() => setClock(Date.now()), 1000);
+    return () => { controller.abort(); clearInterval(polling); clearInterval(timer); };
+  }, []);
+
+  async function act(action: 'join' | 'move', input?: object) {
+    if (generation.current % 2) return;
+    generation.current++;
+    setBusy(true);
+    setError('');
+    try {
+      accept(await requestCase(action, input));
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Reddit could not save that change.');
+    } finally {
+      generation.current++;
+      setBusy(false);
+    }
+  }
+
+  if (view === null) return <Playtest />;
+  if (!view) return <main className="dossier"><h1>Faultline</h1><p role="status">{error || 'Opening the dossier…'}</p>
+    {error && <button onClick={() => void requestCase('state').then(accept).catch(() => setError('Reddit is still unavailable. Try again.'))}>Retry</button>}</main>;
+  return <Investigation view={view} send={(input) => act('move', input)} join={() => act('join')} busy={busy} now={clock + offset} error={error} />;
+}
+
 const root = document.getElementById('root');
-if (root) createRoot(root).render(<Playtest />);
+if (root) createRoot(root).render(<Game />);

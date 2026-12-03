@@ -19,10 +19,26 @@ Statuses are **VERIFIED** when tested successfully, **IMPLEMENTED** when code ex
 | Local browser states | VERIFIED | Chromium checked seven viewport widths, keyboard focus, logo load and inline fit. Fixture responses exercised the saved, retry, signed-out and reload states under reduced-motion settings |
 | Production dependency audit | VERIFIED | `npm audit --omit=dev` returned zero vulnerabilities after classifying the Devvit CLI as a development dependency |
 | Full development dependency audit | FAILED | Full audit reported 15 advisories in the CLI and lint dependency trees, including four high. Reassess tooling updates before release |
-| Live signed-in Interactive Post and persistent user marker | BLOCKED | Waiting for a signed-in Reddit browser to save the marker and reopen the hosted post |
+| Live signed-in Interactive Post and persistent user marker | VERIFIED | On 2026-12-03 the owner reported opening the hosted [Faultline playtest](https://www.reddit.com/r/faultline_game_dev/comments/1yb947r/?playtest=faultline-game), saving the check-in while signed in, reloading the same Reddit post and reopening it. The app still displayed “Your check-in is saved.” This is an owner-observed test of the actual Reddit browser flow. |
 
 ## Local visual evidence
 
 [Phone](../verification/phase-0/inline-390.png) · [Tablet](../verification/phase-0/inline-768.png) · [Desktop](../verification/phase-0/inline-1440.png) · [Expanded retry](../verification/phase-0/expanded-error-390.png) · [Expanded saved](../verification/phase-0/expanded-saved-390.png)
 
 The captured UI is built Faultline client code. Expanded captures used a local fixture for API responses. They establish local presentation and do not establish Reddit or Redis behavior.
+
+## Gameplay build, 2026-12-03
+
+| Check | Status | Evidence |
+|---|---|---|
+| Case engine and private production pack | VERIFIED | `npm run cases:validate -- --production` accepted 15 production cases and one public practice case. Author-local reasoning notes reviewed each production case. Structural validation is separate from player playtesting |
+| Automated gameplay and scheduling | VERIFIED | `npm test` passed 12 tests. They cover malformed content, balancing, concurrent assignment, repeat visits, private evidence, unique sharing, deadline and UTC boundaries, exact scoring proofs, repeat locks, profile eligibility and practice isolation. Redis contention tests used the local transaction fixture |
+| Built solution separation | VERIFIED | `npm run cases:client-check -- --production` inspected 11 browser artifacts against all 15 private cases and verified their IDs in the CommonJS server build. The private source pack and reasoning notes are ignored by Git |
+| Local practice browser flow | VERIFIED | Playwright verified inline fit and keyboard focus at 320, 360, 390, 430, 768, 1024 and 1440 pixels. Chromium completed archive releases, a practice share, pinning, comparison and linking, draft reload, verdict locking, 100-point fixture reveal, scene navigation and reduced motion. The practice test used actual service logic against a local fixture |
+| Local visual review | VERIFIED | Inspected phone, tablet and desktop captures. Fixed a measured 2-pixel inline overflow and repeated the test. [Phone](../verification/game/launch-390.png) · [Tablet](../verification/game/launch-768.png) · [Desktop](../verification/game/launch-1440.png) · [Comparison](../verification/game/comparison-1440.png) |
+| Gameplay Devvit playtest installation | VERIFIED | Devvit reported installed playtest v0.0.1.24 and subsequent v0.0.1.30. Hosted upgrade logs created [collaboration](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/?playtest=faultline-game) and [practice](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game) posts |
+| Hosted scheduler entrypoint | VERIFIED | The installed app logged its scheduled reconciliation with calendar disabled, verifying invocation. Daily transitions and long-running recovery require hosted observation |
+| Hosted two-account collaboration and practice reconstruction | BLOCKED | Requires a consenting independent user and a signed-in browser check. Owner has the hosted links and steps |
+| Development advisory mitigation | VERIFIED | Reduced 15 reported development package entries to five using compatible lint, Git and WebSocket versions. Production audit returned zero. [Exposure and rationale](SECURITY.md) |
+| Native flair and Journeys | DEFERRED | Built-in ranks cover the progression milestone. Native flair needs moderator consent. Journeys and its analytics are outside the hackathon-critical path |
+| Submission video | BLOCKED | The storyboard, editable Remotion timeline and captions are ready. Genuine hosted product footage is required for the final MP4 |

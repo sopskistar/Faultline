@@ -1,0 +1,9 @@
+# Judge guide
+
+Faultline is a daily fictional mystery in which investigators begin with different official records. Exactly one contains a lie. Share evidence, examine possible contradictions, and submit a scored verdict.
+
+For the complete loop in roughly two minutes, open the [practice post](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game) signed in with Reddit. Choose **Investigate**, then **Begin investigation**. Inspect your private record, share it to your practice session, and wait for the labeled archive releases. Pin two records and compare them on **My board**. Choose a false record, an account of what happened, and two or three supporting records. Confirm **Lock final verdict**. The reveal opens immediately in practice. Select **Play timeline** or step through it manually.
+
+The [collaboration test](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/?playtest=faultline-game) is for two-account validation. Two real Reddit users can leave the game and return to the same assignment, and a confirmed share appears on both views. Open **Reddit discussion** to discuss the evidence in the post's native comments.
+
+The final judge-access URLs and regular-user verification are tracked in [submission](SUBMISSION.md).

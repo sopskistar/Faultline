@@ -22,7 +22,8 @@
     "redis": true
   },
   "triggers": {
-    "onAppInstall": "/internal/install"
+    "onAppInstall": "/internal/install",
+    "onAppUpgrade": "/internal/upgrade"
   },
   "menu": {
     "items": [
@@ -31,6 +32,24 @@
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Create Faultline collaboration test",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/case-create"
+      },
+      {
+        "label": "Create Faultline practice case",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/practice-create"
+      },
+      {
+        "label": "Start or reconcile Faultline daily cases",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/initialize"
       }
     ]
   },
@@ -40,5 +59,16 @@
   },
   "dev": {
     "subreddit": "faultline_game_dev"
+  },
+  "scheduler": {
+    "tasks": {
+      "reconcile": {
+        "endpoint": "/internal/cron/daily",
+        "cron": "*/15 * * * *"
+      }
+    }
+  },
+  "marketingAssets": {
+    "icon": "brand/faultline-app-icon.png"
   }
 }

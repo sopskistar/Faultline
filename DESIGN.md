@@ -33,3 +33,9 @@ The approved brand is **Faultline**. The primary tagline is **Everyone has a pie
 The Phase 0 logo explores four assembled pieces of paper. A jagged negative-space seam crosses the mark and one fragment carries contradiction red. A staggered line of document edges and a broken-rule wordmark are options for later refinement. The cover uses the assembled mark because it is readable at favicon size and puts fractured evidence at the centre of the identity. The mark is a brand symbol. Evidence cards use state labels during play.
 
 The original SVG mark has ink-on-paper and paper-on-ink variants. The app icon has an editable [SVG](brand/faultline-app-icon.svg) and an inspected [1024-pixel PNG](brand/faultline-app-icon.png). Use the seam and the approved taglines for the repository preview, social preview and video titles. Apply the same type system to actual case screens and video assets as those deliverables are built.
+
+## Implemented game surfaces
+
+The inline dossier prioritizes title, incident summary, status, and one launch action. The museum cover is original decorative art. The expanded dossier puts navigation immediately below the briefing. Evidence uses a numbered record index, high-contrast source labels, authentic extracts, and expandable transcripts. The comparison view stacks documents on mobile and uses aligned columns on desktop. The reveal uses contradiction red and frame-by-frame controls with a reduced-motion equivalent.
+
+The browser critique used the shared Creative Studio workflow. The first rendered desktop practice launch exceeded the 320px viewport by two pixels. A shorter vertical rhythm and bounded teaser resolved the overflow while retaining the full briefing in expanded view. The [verification captures](docs/VERIFICATION.md) show the current practice layout and document the fixture boundary.

@@ -1,0 +1,29 @@
+{
+  "brief": {
+    "id":"practice-lantern", "version":1, "title":"The Lantern at Window Three",
+    "intro":"A paper lantern was gone before the festival opened. A caretaker blamed the wind. Check the records from a quiet morning on the pier.",
+    "facts":["Festival lantern L-9 has a unique painted serial on its base.","The booth camera timestamps are correct. Wind sensors at window three cover the whole morning.","The training archive releases a missing record every 15 seconds."],
+    "difficulty":"standard", "minutes":2, "theme":"pier", "prompt":"Can a weather report account for where the numbered lantern went?"
+  },
+  "evidence":[
+    {"id":"A","title":"Caretaker’s morning memo","kind":"Statement","lines":["07:14 · Window three","A gust carried L-9 off the pier at 07:10."],"transcript":"The caretaker attributes the missing numbered lantern to a gust at 07:10."},
+    {"id":"B","title":"Window three sensor strip","kind":"Electronic log","lines":["07:00–07:30 · Daily calibration passed","Peak airspeed 0.3 m/s","Removal threshold for this clipped lantern: 4 m/s"],"transcript":"The calibrated sensor recorded no gust strong enough to remove the clipped lantern."},
+    {"id":"C","title":"Pier booth contact sheet","kind":"Photograph","lines":["07:05 · Staff lift L-9 from its clip","Serial on the turned base: L-9"],"transcript":"A fixed camera sees festival staff remove L-9 by hand. The serial is visible on its base."},
+    {"id":"D","title":"Exhibit move card","kind":"Schedule","lines":["07:00 · Permit filed","L-9 to the sheltered indoor display","Move before the festival opens"],"transcript":"The festival authorized staff to move L-9 to the indoor display before opening."},
+    {"id":"E","title":"Indoor display receipt","kind":"Receipt","lines":["07:08 · Sheltered display","Received intact: L-9","Checked by display attendant"],"transcript":"The indoor display received the exact lantern intact at 07:08."}
+  ],
+  "questions":[{"id":"event","text":"Where did the original lantern go?","options":[{"id":"water","text":"Into the water after a gust."},{"id":"display","text":"To the indoor exhibit as an authorized move."},{"id":"store","text":"To storage after it broke."}]}],
+  "solution":{
+    "lie":"A","claim":"A gust did not carry L-9 off the pier at 07:10.",
+    "answers":{"event":"display"},"support":[["B","E"],["C","E"],["D","E"]],
+    "contradictions":[{"with":"B","explanation":"No gust reached the required threshold."},{"with":"E","explanation":"The original was already checked in indoors before 07:10."}],
+    "explanation":"The move card authorizes moving the marked lantern. The camera sees staff unclip it and the receipt puts it indoors before the supposed gust. The weather record independently rules out the claimed removal.",
+    "scenes":[
+      {"at":"D0 07:00","title":"The festival authorizes the move","text":"The move card directs staff to take L-9 indoors.","refs":["D"]},
+      {"at":"D0 07:05","title":"Staff unclip L-9","text":"The booth camera catches the numbered lantern in their hands.","refs":["C"]},
+      {"at":"D0 07:08","title":"The lantern arrives indoors","text":"The display attendant checks in the original unharmed.","refs":["E"]},
+      {"at":"D0 07:10","title":"The alleged gust never occurred","text":"The calibrated window sensor recorded no wind capable of moving L-9.","refs":["A","B"]}
+    ]
+  },
+  "license":"Original Faultline practice fiction and evidence text."
+}
