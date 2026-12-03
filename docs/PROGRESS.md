@@ -8,17 +8,17 @@
 
 **Actual verification.** TypeScript, strict lint, 12 local automated tests, the production case validation and browser bundle inspection passed. A Playwright browser run completed the practice flow against local service fixtures. The authenticated Devvit CLI installed the gameplay playtest and hosted logs confirmed creation of the collaboration and practice posts. Runtime dependencies reported zero advisories. Five entries remain in the CLI dependency path. [Verification](VERIFICATION.md) · [Security](SECURITY.md)
 
-**Current phase.** Phases 1–5 have working implementation and local verification. Their signed-in, multi-account and scheduler acceptance checks carry into Phase 6. Stable private upload and install are Phase 7 work. Genuine footage and judge access remain prerequisites to sign-off.
+**Current phase.** Phases 1–5 have working implementation and local verification. Their signed-in, multi-account and scheduler acceptance checks carry into Phase 6. Stable private upload and install succeeded through 0.1.2. The stable onboarding created the first live daily post, which the next upgrade retained. Genuine footage and a public judge venue remain prerequisites to sign-off.
 
-**Known limitations.** All local gameplay captures use the public practice case and fixture storage. Actual two-account behavior and the complete live daily closing/reveal cycle are outstanding. Phase 0 captures and the signed-in check-in do not establish those gameplay behaviors. Native flair and Journeys are deferred.
+**Known limitations.** All local gameplay captures use the public practice case and fixture storage. Actual two-account behavior and the complete live daily closing/reveal cycle are outstanding. Reddit's API reports the development subreddit is private with two members. Phase 0 captures and the signed-in check-in do not establish those gameplay behaviors. Native flair and Journeys are deferred.
 
 **Decisions.** Production cases stay in the owner-local ignored pack, the workshop footage concerns the public practice case, and a calendar locks each release to a specific version. A late first activation compresses its release window before midnight UTC. See [decisions](DECISIONS.md).
 
-**Latest relevant Git baseline.** `f1dea39` recorded the hosted technical baseline and the approved brand. Use `git log -1 --format='%h %s'` to identify the checked-out gameplay and verification snapshot.
+**Latest relevant Git baseline.** `ee90edf` is the source checkpoint for stable version 0.1.1. `f1dea39` recorded the hosted technical baseline and approved brand. Use `git log -1 --format='%h %s'` to identify the checked-out gameplay and verification snapshot.
 
-**Next steps.** Finish the stable private install, verify the venue and daily post in hosted logs, receive independent-account results and genuine footage, and complete the final video and judge-access sign-off.
+**Next steps.** Confirm a public judge venue, receive the independent-account results and genuine footage, observe the next hosted daily boundary, and complete the video and judge-access sign-off.
 
-**Owner actions.** Play the same [collaboration test](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/) with a consenting second Reddit account. Confirm distinct persistent evidence, one cross-account share, and native discussion. Record short clips if possible. Complete the [practice case](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/) through its reveal. Retain the private pack and the owner-local master brief before moving workspaces.
+**Owner actions.** Choose a public judge subreddit with fewer than 200 members or make the development subreddit public. Play the same [collaboration test](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/) with a consenting second Reddit account. Confirm distinct persistent evidence, one cross-account share, and native discussion. Record short clips if possible. Complete the [practice case](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/) through its reveal. Retain the private pack and the owner-local master brief before moving workspaces.
 
 ## Phase 0 checkpoint — 2026-12-02
 

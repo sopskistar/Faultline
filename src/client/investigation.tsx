@@ -166,7 +166,11 @@ function Reveal({ reveal }: { reveal: NonNullable<CaseView['reveal']> }) {
         else setPlaying(!playing);
       }}>{index >= reveal.scenes.length - 1 ? 'Replay' : playing ? 'Pause' : 'Play timeline'}</button>
     </div>
-    {reveal.score && <p><strong>{reveal.score.total} / 100</strong> · Lie {reveal.score.lie} · Reconstruction {reveal.score.reconstruction} · Support {reveal.score.support}</p>}
+    {reveal.score && <section aria-label="Your verdict score">
+      <p><strong>{reveal.score.total} / 100</strong></p>
+      <ul className="score-detail"><li>Lie {reveal.score.lie}</li>
+        <li>Reconstruction {reveal.score.reconstruction}</li><li>Support {reveal.score.support}</li></ul>
+    </section>}
     {reveal.aggregate && <p>{reveal.aggregate.solved} of {reveal.aggregate.verdicts} investigators solved the case.</p>}
   </section>;
 }

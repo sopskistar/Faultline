@@ -21,7 +21,7 @@ The initial Vite build accepted source-relative paths for HTML entries, but the 
 
 ## Accomplishments
 
-The owner verified the signed-in Reddit persistence baseline. Devvit installed the gameplay build and created the hosted collaboration and practice posts. The private production queue passes structural validation. Tests exercise the case schema, assignment contention, privacy, evidence sharing, objective scoring, retries and practice isolation.
+The owner verified the signed-in Reddit persistence baseline. Devvit installed and verified the stable development build. The hosted daily flagship, collaboration test and practice posts exist. The private production queue passes structural validation. Tests exercise the case schema, assignment contention, privacy, evidence sharing, objective scoring, retries and practice isolation.
 
 ## What we learned
 
@@ -39,7 +39,8 @@ Obtain independent regular-user evidence, verify the judge installation and publ
 | Public source | [Existing GitHub repository](https://github.com/sopskistar/one-lie) |
 | Reddit development venue | [Development subreddit](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game) |
 | Training | [Hosted practice post](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game) |
-| Public judge venue under 200 members and stable judge post | Await verified regular-user access |
+| Hosted daily flagship | [The Empty Frame](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/) |
+| Public judge venue under 200 members | Current development venue is private with two members. Await a public venue and a regular-user access check |
 | Demo video | [Storyboard and real-footage shot list](VIDEO_STORYBOARD.md). Final footage and render pending |
 | Final submission | Owner action before the official deadline |
 

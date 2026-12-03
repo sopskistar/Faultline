@@ -13,8 +13,8 @@ Official schedule checked 2026-12-02. Submissions opened November 11, 2026 at no
 | Reddity | Two users share different evidence and discuss on the actual Reddit post | Hosted collaboration test available. Independent account participation pending |
 | Daily Content | Versioned case queue and hosted lifecycle/recovery evidence | 15 private daily mysteries structurally validated. Hosted scheduling entrypoint observed |
 | English feature description and detailed app-root README | Final text and README reviewed against live behavior | Detailed README and Devpost draft prepared. Live result claims remain gated |
-| Unique uploaded listing URL | Working app listing from the actual upload | The `faultline-game` registration and Devvit playtest version are verified. Public listing accessibility requires verification |
-| Demo link, accessible free public subreddit below 200 members and free judge access through judging | Subreddit and post URLs, member count, normal-user access check | Technical post created in r/faultline_game_dev. Public judge access and gameplay demo are pending |
+| Unique uploaded listing URL | Working app listing from the actual upload | The `faultline-game` registration, listing shell and stable private upload are verified |
+| Demo link, accessible free public subreddit below 200 members and free judge access through judging | Subreddit and post URLs, member count, normal-user access check | The daily flagship and practice posts exist. Reddit reports the development subreddit is private with two members. Public venue and independent access are pending |
 | Entrant-owned or licensed code, assets, SDKs, and data | License and provenance inventory, README credits and owner review | MIT, starter notice and original asset inventory recorded |
 | Optional public repository | Accessible remote and final submitted commit | Remote configured, push unverified |
 | Optional public video | Under 60 seconds, genuine footage, public URL on an allowed host | Editable 57.5-second plan and rendered opening. Genuine host footage and public video remain pending |

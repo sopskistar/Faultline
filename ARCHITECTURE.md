@@ -15,3 +15,11 @@ Use a UTC daily calendar and persist each case instance's immutable content ID a
 Production content will enter the server build from an ignored owner-controlled content pack. Public asset bundles may include case-cover art and spoiler-safe visual resources. Hidden artifact contents need access-controlled delivery.
 
 Native comments are the discussion layer. Default to previewing a copyable evidence reference and navigating to the post. Optional native flair and Journeys remain subordinate to the daily game.
+
+## Implemented storage
+
+Post mappings pin a case version, mode and UTC deadline. Assignment counts and community totals are separate from the per-user hash. A user hash stores one structured record per participating post, so a return visit or device change cannot reroll evidence. Share and verdict transactions watch the user key and shared case key together. Profile points derive from closed verdict records and community totals are visible after the reveal. Practice sessions do not update production ranks or shared aggregates.
+
+The daily reservation maps a UTC date to one Reddit post. Trusted post metadata helps reconcile ambiguous submissions. The job uses a fixed calendar snapshot and a bounded recent-post recovery query. `docs/OPERATIONS.md` documents the pending-post case and the app's one recurring job.
+
+All case definitions enter the server build through its catalog. The public build ships the practice definition, while production builds add the ignored pack. The private backup includes source, authored content and reasoning audits. The separate content command and built-artifact scan cover both public and production builds.

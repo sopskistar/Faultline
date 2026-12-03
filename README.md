@@ -22,9 +22,10 @@ The practice case releases a new record every 15 seconds and reveals the solutio
 - [Development subreddit](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game)
 - [Hosted technical playtest](https://www.reddit.com/r/faultline_game_dev/comments/1yb947r/?playtest=faultline-game)
 - [Hosted collaboration test](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/?playtest=faultline-game)
+- [Hosted daily flagship](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/)
 - [Hosted practice case](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game)
 
-These links include development verification builds. See the [judge guide](docs/JUDGE_GUIDE.md) for submission link status.
+These links point into the private development venue. See the [judge guide](docs/JUDGE_GUIDE.md) for submission link status.
 
 ## Develop and install
 
