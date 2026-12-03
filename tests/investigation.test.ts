@@ -100,3 +100,42 @@ test('profile grants streak for any locked daily verdict and gates points on rev
   assert.equal(revealed.solved, 0);
   assert.equal(revealed.rank, 'Investigator');
 });
+
+test('rank thresholds and interrupted participation streaks are calculated from closed daily verdicts', () => {
+  function fixture(dayOffset: number, total = 100) {
+    const openedAt = instance.openedAt + dayOffset * 86_400_000;
+    const date = new Date(openedAt).toISOString().slice(0,10);
+    return {
+      assignment: 'A',
+      joinedAt: openedAt,
+      date,
+      kind: 'daily' as const,
+      closesAt: openedAt + 86_400_000,
+      board: { pins: [], suspects: [], links: [] },
+      verdict: { lie: 'A', answers: { event: 'display' }, support: ['B', 'E'] },
+      score: { lie: 40, reconstruction: 40, support: 20, total },
+    };
+  }
+
+  const closed = Array.from({ length: 12 }, (_, dayOffset) => fixture(dayOffset));
+  const deadline = (offset: number) => instance.openedAt + offset * 86_400_000;
+  assert.equal(summarizeProfile([], deadline(1)).rank, 'Observer');
+  assert.equal(summarizeProfile(closed.slice(0, 1), deadline(1)).rank, 'Investigator');
+  assert.equal(summarizeProfile(closed.slice(0, 3), deadline(3)).rank, 'Analyst');
+  assert.equal(summarizeProfile(closed.slice(0, 7), deadline(7)).rank, 'Casebreaker');
+  assert.equal(summarizeProfile(closed, deadline(12)).rank, 'Master Investigator');
+  assert.equal(summarizeProfile([fixture(0), fixture(1), fixture(3)], deadline(4)).longest, 2);
+  assert.equal(summarizeProfile([fixture(0), fixture(1), fixture(3)], deadline(5)).current, 0);
+  assert.equal(summarizeProfile([fixture(0, 45), fixture(1, 45), fixture(2, 45)], deadline(3)).rank, 'Investigator');
+});
+
+test('an already joined player cannot lock a daily verdict at the reveal boundary', async () => {
+  const store = memoryStore();
+  await joinCase(store, position.postId, 'u1', instance, ids, now);
+  const verdict = { lie: 'A', answers: { event: 'display' }, support: ['B', 'E'] };
+  const result = await applyMove(store, position, 'u1', { kind: 'lock', verdict }, () => instance.closesAt);
+  assert.equal(result, 'This case has closed.');
+  const state = await getView(store, position, 'u1', instance.closesAt);
+  assert.equal(state.reveal?.aggregate?.verdicts, 0);
+  assert.equal(state.reveal?.score, undefined);
+});

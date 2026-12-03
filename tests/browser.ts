@@ -56,6 +56,24 @@ try {
     }
     await route.fulfill({ json: { state: await getView(store, position, user, now) } });
   });
+  async function contrast(textSelector: string, backgroundSelector: string) {
+    await page.locator(textSelector).first().waitFor({ state: "visible" });
+    return page.evaluate(({ textSelector, backgroundSelector }) => {
+      function luminance(rgb: string) {
+        const components = rgb.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [];
+        return [0.2126, 0.7152, 0.0722].reduce((total, weight, i) => {
+          const s = (components[i] ?? 0) / 255;
+          return total + weight * (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4);
+        }, 0);
+      }
+      const text = document.querySelector(textSelector);
+      const surface = document.querySelector(backgroundSelector);
+      if (!text || !surface) throw Error('Contrast target missing');
+      const values = [luminance(getComputedStyle(text).color), luminance(getComputedStyle(surface).backgroundColor)];
+      return (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05);
+    }, { textSelector, backgroundSelector });
+  }
+
   for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 320 });
     await page.goto(url + '/splash.html');
@@ -76,9 +94,12 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url + '/game.html');
+  assert.ok(await contrast('.case-header p', '.case-header') >= 4.5);
   await page.getByRole('button', { name: 'Begin investigation' }).click();
   await page.getByText('Your private evidence').waitFor();
   assert.equal(await page.getByRole('button', { name: /Undiscovered/ }).count(), 4);
+  assert.ok(await contrast('.record-tab:disabled span', '.record-tab:disabled') >= 4.5);
+  assert.ok(await contrast('.record-sheet li', '.record-sheet') >= 4.5);
   await page.getByRole('button', { name: 'Share evidence' }).click();
   await page.getByRole('button', { name: 'Confirm share' }).click();
   await page.getByText('Practice share', { exact: true }).waitFor();
@@ -115,6 +136,7 @@ try {
   await page.getByRole('button', { name: 'Lock final verdict' }).click();
   await page.getByRole('heading', { name: 'The reconstruction' }).waitFor();
   await page.getByText('100 / 100').waitFor();
+  assert.ok(await contrast('.contradiction', 'html') >= 4.5);
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('heading', { name: 'Staff unclip L-9' }).waitFor();
   assert.equal(await page.locator('.timeline-scene').evaluate((scene) => getComputedStyle(scene).animationName), 'none');
