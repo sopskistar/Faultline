@@ -40,7 +40,7 @@ Obtain independent regular-user evidence, verify the judge installation and publ
 | Reddit development venue | [Development subreddit](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game) |
 | Training | [Hosted practice post](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game) |
 | Hosted daily flagship | [The Empty Frame](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/) |
-| Public judge venue under 200 members | Current development venue is private with two members. Await a public venue and a regular-user access check |
+| Public judge venue under 200 members | Hosted Reddit metadata confirmed public with two members on December 4. Await a regular-user gameplay check |
 | Demo video | [Storyboard and real-footage shot list](VIDEO_STORYBOARD.md). Final footage and render pending |
 | Final submission | Owner action before the official deadline |
 

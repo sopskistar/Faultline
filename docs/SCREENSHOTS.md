@@ -18,8 +18,8 @@ Playwright captures are in `/home/sopski/projects/one-lie/verification/phase6-lo
 | Case archive | `archive-1440.png` | `archive-390.png` |
 | Join error and retry | `join-error-1440.png` | `join-error-390.png` |
 
-Tablet launch is `/home/sopski/projects/one-lie/verification/phase6-local/launch-768.png`. These Phase 6 captures are local to the workspace. Reproduce them with `npm run build` followed by `npm run test:browser`.
+Tablet launch is `/home/sopski/projects/one-lie/verification/phase6-local/launch-768.png`. These Phase 6 captures are local to the workspace. Reproduce them with `npm run build` followed by `FAULTLINE_SCREENSHOTS=verification/phase6-local npm run test:browser`.
 
 ## Hosted captures
 
-The signed-in Reddit captures are pending. Store them in `/home/sopski/projects/one-lie/verification/private/phase6-hosted/` with the same state names and a desktop, tablet or mobile suffix. Capture the Reddit shell for the inline view. Use a practice or finished case for reconstruction imagery. Keep private records and personal board screenshots out of Git and public review material.
+The signed-in Reddit captures are pending. Signed-out Chromium reached Reddit’s network-security interstitial for the live daily and practice links. Interstitial images are excluded from the UI evidence. Store them in `/home/sopski/projects/one-lie/verification/private/phase6-hosted/` with the same state names and a desktop, tablet or mobile suffix. Capture the Reddit shell for the inline view. Use a practice or finished case for reconstruction imagery. Keep private records and personal board screenshots out of Git and public review material.

@@ -5,7 +5,7 @@ The tester needs a Reddit account, a browser or the Reddit app, and your invitat
 ## Moderator setup
 
 1. Open https://www.reddit.com/r/faultline_game_dev/ in desktop Reddit and select **Mod Tools → Mods & Members → Approved Users**. Choose **Add approved user**, enter the tester’s exact Reddit username, and save. For the official walkthrough see https://support.reddithelp.com/hc/en-us/articles/15484466715284-User-Management-approved-users.
-2. Go back to the subreddit. Open its moderator **…** menu and select **Create Faultline collaboration test**. Copy the URL of the new post and give the same URL to both people. The old test at https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/ has released records from its archive. A fresh test is essential for checking who can see private records and who shared each one.
+2. Go back to the subreddit. Open its moderator **…** menu and select **Create Faultline collaboration test**. Copy the URL of the new post and give the same URL to both people. The old test at https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/ has released records from its archive. A fresh test is essential for checking who can see private records and who shared each one. On the 0.1.3 installation, records C, D and E release after two, three and four minutes. The initial two records stay private for up to 30 minutes unless shared.
 3. Use https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/ for the immediate practice reveal. Do not use a current daily solution in screenshots that may be shared.
 
 ## Both players
