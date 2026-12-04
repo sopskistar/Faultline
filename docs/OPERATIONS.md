@@ -7,3 +7,7 @@ Moderator actions include starting or reconciling the daily calendar, creating p
 The reconciliation reserves one post per UTC date using Redis. When a pending create has ambiguous outcome, retry reconciliation after the Reddit listing catches up. It looks for the matching post metadata and restores the post mapping without another submission. When a pending create never reached Reddit, the current version intentionally does not retry publication of that slot blindly. The next UTC day can open normally. Before any manual repair, confirm the post's absence and preserve the installation's version mappings.
 
 The case queue is bounded. Archive entries expose only cases that have closed. If the queue runs out, reconciliation reports exhaustion. The moderator action reports calendar health when it has no post to open.
+
+The edition refresh runs during calendar start or reconciliation. It updates future dates for known case IDs to the newest packaged version and leaves today's case and history untouched. Keep every referenced edition in the private server pack.
+
+Use **Create Faultline collaboration test** for a fresh two-person rehearsal. In updated rehearsals, archive evidence C, D and E releases after two, three and four minutes. A and B stay private unless shared for the first 30 minutes. A rehearsal has separate state from daily progression.

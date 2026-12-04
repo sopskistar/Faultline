@@ -45,3 +45,5 @@ Obtain independent regular-user evidence, verify the judge installation and publ
 | Final submission | Owner action before the official deadline |
 
 Technologies include Reddit Devvit Web, Redis, React, TypeScript, Hono, Vite, Zod, Playwright, Remotion, and FFmpeg.
+
+The current links, moderation steps and rules-described private option are in [Judge access](JUDGE_ACCESS.md). Release gates and individual acceptance requirements are in the [traceability matrix](REQUIREMENTS_TRACEABILITY.md). The complete video requires explicit owner authorization after hosted UI review.

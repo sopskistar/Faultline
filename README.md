@@ -22,7 +22,7 @@ The practice case releases a new record every 15 seconds and reveals the solutio
 - [Development subreddit](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game)
 - [Hosted technical playtest](https://www.reddit.com/r/faultline_game_dev/comments/1yb947r/?playtest=faultline-game)
 - [Hosted collaboration test](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/?playtest=faultline-game)
-- [Hosted daily flagship](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/)
+- [First hosted daily case](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/)
 - [Hosted practice case](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game)
 
 These links point into the private development venue. See the [judge guide](docs/JUDGE_GUIDE.md) for submission link status.
@@ -44,6 +44,8 @@ npm run cases:client-check
 For Chromium checks, install Playwright's Chromium if it is not already available, then run `npm run test:browser`. The browser test serves the actual built UI with local service fixtures. Reddit integration needs a hosted playtest.
 
 For an authorized developer account, run `npm run login` and `npm exec -- devvit whoami`. Start `npm run playtest -- r/YOUR_TEST_SUBREDDIT` on a subreddit you moderate. The subreddit app menu can create a practice case or an isolated collaboration test. The daily calendar starts via its moderator action and needs the authorized private case pack. See [operations](docs/OPERATIONS.md) for supported upload and installation workflows.
+
+See the [exact current Reddit links and access instructions](docs/JUDGE_ACCESS.md).
 
 ## Architecture and disclosure
 

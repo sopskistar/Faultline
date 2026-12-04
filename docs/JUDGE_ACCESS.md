@@ -1,0 +1,20 @@
+# Judge access and exact URLs
+
+- Devvit app listing: https://developers.reddit.com/apps/faultline-game
+- Development subreddit: https://www.reddit.com/r/faultline_game_dev/
+- Current daily at the December 4 UTC checkpoint: https://www.reddit.com/r/faultline_game_dev/comments/1yc9gra/
+- Previous daily: https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/
+- Hosted practice: https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/
+- GitHub: https://github.com/sopskistar/one-lie
+
+## Request public access
+
+Sign in as a moderator in desktop Reddit, then open https://www.reddit.com/mod/faultline_game_dev/privacy. The equivalent path is **r/faultline_game_dev → Mod Tools → Settings → Community type**. Select **Public**, use the save/request control, fill out the reason, and submit. Suggested reason: “This community hosts Faultline, a Devvit hackathon game. Public access lets judges and volunteer testers open the Interactive Posts during judging.”
+
+Open **Mod Mail** and look for a request confirmation or pending review first. Where a validation error appeared and Mod Mail shows neither confirmation nor pending review, reopen the form in current desktop Reddit, ensure the reason is filled in, and retry once. If it still fails, retain the exact error and screenshot without personal details and use the Reddit support channel from the help article. Reddit’s instructions are at https://support.reddithelp.com/hc/en-us/articles/23535789982868-Changing-your-Community-Type.
+
+The owner reported seeing both the review notification and a validation error. Approval and successful submission remain unconfirmed. Continue testing with the approved-user path in [Two-account verification](TWO_ACCOUNT_TEST.md).
+
+## Compliant alternative
+
+The official demo-post rules allow a private subreddit with the Devvit Admin Helper app installed so Reddit administrators can join. Devvit’s installation listing already showed **Devvit Admin Helper App** on this subreddit. Keep it installed, retain the same Faultline app and subreddit, and provide both subreddit and playable post links to organizers if public approval is delayed. Confirm that this route covers every judge who needs access, since an ordinary outside tester still needs approval. Public access remains the preferred path. See https://redditgameofday2026.devpost.com/rules and https://developers.reddit.com/apps/devvit-dev-bot.

@@ -164,3 +164,4 @@ vite.config.ts.timestamp-*
 /verification/private/
 /video/exports/
 /video/public/footage/
+/verification/phase6-local/

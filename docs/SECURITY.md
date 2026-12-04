@@ -26,3 +26,14 @@ On December 3, the original report was reproduced with **15 affected package ent
 | `tmp@0.0.33` through the Devvit CLI's `inquirer → external-editor` | The editor helper can be exposed to unsafe temp-file/directory input. The documented paths require control over editor/temp-file settings or caller-supplied names. Faultline's normal playtest and upload commands never invoke the Inquirer external-editor prompt. | Retained the official CLI's pinned line. The available audit suggestion replaces Devvit with a different major, and a forced `tmp` 0.0-to-0.2 substitution crosses the wrapper's declared range. Treat untrusted dev shells and editor settings as outside this workflow. |
 
 Final audit after the compatible fixes showed **one high and four low development entries**. The high entry is the underlying `tmp` finding. The low entries are its parent dependency paths. `npm audit --omit=dev` returned **zero**. The Devvit CLI is a development dependency and does not enter either application bundle. [Git advisory](https://github.com/advisories/GHSA-pvh8-4vwp-j58p) · [WebSocket advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) · [Temporary-file advisory](https://github.com/advisories/GHSA-ph9p-34f9-6g65)
+
+### December 4 recheck
+
+Devvit and its CLI are both `0.15.6`. The locked path is `@devvit/cli → inquirer@9.1.4 → external-editor@3.1.0 → tmp@0.0.33`. The npm audit reports a high entry on `tmp` and four low parent entries.
+
+| Advisory | Affected and fixed versions | Preconditions and effect |
+|---|---|---|
+| [GHSA-52f5-9888-hmc6](https://github.com/advisories/GHSA-52f5-9888-hmc6) | Affects `tmp <=0.2.3`. Patched in `0.2.4`. | Low. A local caller using the affected temporary-file API with a symlink-backed, attacker-controlled directory can write outside the expected temporary directory, within the developer account's permissions. |
+| [GHSA-ph9p-34f9-6g65](https://github.com/advisories/GHSA-ph9p-34f9-6g65) | Affects `tmp <0.2.6`. Patched in `0.2.6`. | High. Requires attacker influence over the temporary path parameters passed by the caller. File or directory creation can escape the expected location, within the developer account's permissions. |
+
+`external-editor@3.1.0` declares the `0.0.x` line. npm proposes changing Devvit to a different major. Keep the verified official CLI line until a supported patched chain lands. Use controlled local shells and inputs for CLI prompts and avoid untrusted editor or temporary-directory settings. Neither the application browser nor the server uses the CLI editor path. On December 4, `npm audit --omit=dev` reported zero advisories. The client build scan and reachable-Git-history checks are recorded in [verification](VERIFICATION.md).

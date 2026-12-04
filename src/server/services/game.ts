@@ -57,8 +57,8 @@ export async function getView(store: Store, position: Position, userId: string |
     discussion: `https://www.reddit.com/comments/${postId.slice(3)}/`,
   };
   const plan = releasePlan(instance, player?.joinedAt);
-  const nextArchiveAt = plan.find((at, index) => at > now && evidence[index]?.source === 'locked');
-  if (nextArchiveAt !== undefined) view.nextArchiveAt = nextArchiveAt;
+  const nextArchiveAt = Math.min(...plan.filter((at, index) => at > now && evidence[index]?.source === 'locked'));
+  if (Number.isFinite(nextArchiveAt)) view.nextArchiveAt = nextArchiveAt;
   if (player) {
     view.assignment = player.assignment;
     view.board = player.board;

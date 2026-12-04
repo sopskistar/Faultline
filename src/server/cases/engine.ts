@@ -11,6 +11,7 @@ export type CaseInstance = {
   kind: 'daily' | 'practice' | 'test';
   date: string;
   number: number;
+  rehearsal?: true;
   openedAt: number;
   closesAt: number;
 };
@@ -37,10 +38,29 @@ export function selectDaily(calendar: Calendar, now: number): CaseInstance | und
   return { ...entry, ...window, openedAt, kind: 'daily', date, number: index + 1 };
 }
 
+export function refreshFutureVersions(calendar: Calendar, latest: Calendar['cases'], now: number): Calendar {
+  // Keep today's entry immutable even if an installation upgrade races its publication.
+  const firstDay = dailyWindow(calendar.start).openedAt;
+  const today = dailyWindow(dayKey(now)).openedAt;
+  const revisions = new Map(latest.map(({ id, version }) => [id, version]));
+  let changed = false;
+  const cases = calendar.cases.map((entry, index) => {
+    const version = revisions.get(entry.id);
+    if (firstDay + index * DAY_MS <= today || version === undefined || version <= entry.version) return entry;
+    changed = true;
+    return { id: entry.id, version };
+  });
+  return changed ? { ...calendar, cases } : calendar;
+}
+
 export function releasePlan(instance: CaseInstance, joinedAt?: number) {
   const base = instance.kind === 'practice' ? joinedAt : instance.openedAt;
   if (base === undefined) return [];
   if (instance.kind === 'practice') return practiceRelease.map((offset) => base + offset);
+  if (instance.kind === 'test' && instance.rehearsal) {
+    // Give both initial investigators time to share, and supply independent proof promptly.
+    return [30, 30, 2, 3, 4].map((minutes) => base + minutes * 60_000);
+  }
   const span = Math.min(DAY_MS, instance.closesAt - base);
   return dailyRelease.map((offset) => base + Math.floor(offset * span / DAY_MS));
 }

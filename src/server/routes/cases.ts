@@ -1,7 +1,7 @@
 import { context, reddit, redis } from '@devvit/web/server';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
-import { z } from 'zod';
+import { moveSchema } from './move-schema';
 import { findCase, practiceCase } from '../cases/catalog';
 import { dayKey, DAY_MS, type CaseInstance } from '../cases/engine';
 import type { CaseDefinition } from '../cases/schema';
@@ -10,21 +10,6 @@ import { getProfile } from '../services/profiles';
 import { atomic } from '../storage/transactions';
 import { joinCase, playerKey, postKey, type Player } from '../services/players';
 
-const ref = z.string().regex(/^[A-E]$/);
-const verdict = z.object({
-  lie: z.union([ref, z.literal('')]),
-  answers: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.string().regex(/^[a-z0-9-]{1,40}$/))
-    .refine((answers) => Object.keys(answers).length <= 3),
-  support: z.array(ref).max(3).refine((ids) => new Set(ids).size === ids.length),
-});
-const moveSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('share') }).strict(),
-  z.object({ kind: z.literal('pin'), id: ref, enabled: z.boolean() }).strict(),
-  z.object({ kind: z.literal('suspect'), id: ref, enabled: z.boolean() }).strict(),
-  z.object({ kind: z.literal('link'), refs: z.tuple([ref, ref]), enabled: z.boolean() }).strict(),
-  z.object({ kind: z.literal('draft'), verdict }).strict(),
-  z.object({ kind: z.literal('lock'), verdict, confirmed: z.literal(true) }).strict(),
-]);
 
 async function currentPosition() {
   const { postId } = context;
@@ -132,5 +117,6 @@ export async function createTrainingPost(kind: 'test' | 'practice') {
     number: 0,
     openedAt: at,
     closesAt: kind === 'practice' ? 0 : at + DAY_MS,
+    ...(kind === 'test' ? { rehearsal: true } : {}),
   });
 }

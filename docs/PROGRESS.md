@@ -37,3 +37,19 @@
 **Next steps.** Implement the typed case engine, audit the flagship mystery and verify distinct persistent evidence across two signed-in Reddit users.
 
 **Owner actions.** The owner completed the hosted check-in. An independent tester is needed for the later multi-account checks.
+
+## Phase 6 checkpoint — 2026-12-04 UTC
+
+**Current phase.** Phase 6 is active. Preparation for Phase 7 is limited to access and documentation while the signed-in acceptance gates are open.
+
+**Completed.** Audited the original 31 sections, reviewed all 15 private mysteries, added five future editions, created an owner-only case pack backup, and improved the collaboration rehearsal, recovery, waiting state, reveal citations and retry behavior. The two-account protocol is ready for a nontechnical volunteer. See [requirements](REQUIREMENTS_TRACEABILITY.md) and [access](JUDGE_ACCESS.md).
+
+**Verified.** Hosted Reddit scheduler logs show the original post at 23:45:03 UTC on December 3, a new daily post at 00:00:04 UTC on December 4, and the same new ID during repeated scheduler runs. Twenty automated local tests passed. See [verification](VERIFICATION.md), [rendered captures](SCREENSHOTS.md), [security](SECURITY.md) and [judging review](JUDGING_REVIEW.md).
+
+**Known limitations.** The hosted scheduler log does not establish player access to the historical reveal or individual scores. Two-account actions, hosted practice and actual Reddit phone/desktop visual QA are still pending. The private venue's public change is unconfirmed. Two direct advisories remain in the local CLI path, with zero runtime findings.
+
+**Edition decision.** Keep issued instances and historical scoring pinned. Apply authored improvements only to future calendar entries. The private backup and per-case audit are under `private/` in this workspace. Copy the archive to an owner-controlled private backup location before moving workspaces.
+
+**Baseline.** `12c1b54` is the Phase 6 input revision. Hosted 0.1.2 supplied the December 4 rollover evidence.
+
+**Next steps and owner actions.** Confirm in Mod Mail that the change request was received. In parallel, approve one ordinary tester and run the [two-account test](TWO_ACCOUNT_TEST.md) with a fresh rehearsal post. Open the prior daily and Archive while signed in, capture hosted desktop and mobile views privately, and return the actual results. Judge sign-off and a complete video require their separate approvals. Opening and closing clips are preserved.

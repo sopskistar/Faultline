@@ -7,3 +7,5 @@ For the complete loop in roughly two minutes, open the [practice post](https://w
 The [collaboration test](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9wx/?playtest=faultline-game) is for two-account validation. Two real Reddit users can leave the game and return to the same assignment, and a confirmed share appears on both views. Open **Reddit discussion** to discuss the evidence in the post's native comments.
 
 The initial [daily flagship post](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/) is hosted in the private development venue. The final public judge-access URLs and regular-user verification are tracked in [submission](SUBMISSION.md).
+
+See [exact current links and access](JUDGE_ACCESS.md) for the daily post and private-sub access status. A moderator can use the [two-account protocol](TWO_ACCOUNT_TEST.md) to reproduce asymmetric evidence and collaboration.

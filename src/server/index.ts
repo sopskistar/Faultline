@@ -4,6 +4,7 @@ import type { UiResponse } from '@devvit/web/shared';
 import { Hono } from 'hono';
 import { readArchive, reconcileDaily, startDaily } from './services/daily';
 import { createTrainingPost, game } from './routes/cases';
+import { authorizePostManager } from './services/moderation';
 import type { PlaytestResponse } from '../shared/playtest';
 
 const app = new Hono();
@@ -61,12 +62,11 @@ app.post('/internal/install', async (c) => {
   return c.json({ status: 'success' });
 });
 
-async function canManagePosts() {
-  const { subredditName, userId } = context;
-  if (!subredditName || !userId) return false;
-  const user = await reddit.getUserById(userId);
-  const permissions = await user?.getModPermissionsForSubreddit(subredditName);
-  return permissions?.some((permission) => permission === 'all' || permission === 'posts') ?? false;
+function canManagePosts() {
+  return authorizePostManager(context.userId, context.subredditName, async (userId, subreddit) => {
+    const user = await reddit.getUserById(userId);
+    return user?.getModPermissionsForSubreddit(subreddit);
+  });
 }
 
 app.post('/internal/menu/post-create', async (c) => {

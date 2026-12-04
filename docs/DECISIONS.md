@@ -14,3 +14,9 @@
 | 2026-12-03 | Persist atomic, per-player assignments and evidence operations through the Devvit transaction API | Concurrent joins need distinct first assignments and retry-safe progress |
 | 2026-12-03 | Snapshot the ordered queue by case version and compress the first day's archive timing only when activated after midnight | The recurring boundary remains UTC, and initial solo players have time to investigate without receiving an already-open archive |
 | 2026-12-03 | Treat local and hosted gameplay evidence independently | Local fixtures exercise the code; signed-in participants establish the Reddit behavior |
+
+## 2026-12-04 Phase 6
+
+- Improve five case editions while preserving every issued instance and its answers. On administrator reconciliation, only a future slot can advance to the latest edition of its existing case ID.
+- Reserve new collaboration rehearsals for moderator creation. Both starting fragments stay private during the initial test window. Separate, clearly labeled archive releases allow verdict rehearsal well before the window closes.
+- Use the existing private subreddit with its installed Admin Helper as the rules-described fallback while the owner checks the public access request. A consenting ordinary tester can be approved independently.

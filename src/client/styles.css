@@ -315,3 +315,33 @@ button:is(.quiet, .record-tab):disabled {
 .score-detail { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; }
 .case-body .score-detail { padding: 0; list-style: none; }
 .score-detail li + li { margin: 0; }
+
+.brief-identity {
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--border);
+  font-weight: 650;
+}
+.evidence-tally, .scene-evidence {
+  display: flex;
+  gap: 0.55rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.evidence-tally span + span {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--border);
+}
+.record-sheet[data-record-kind="Electronic log"] .record-lines,
+.record-sheet[data-record-kind="Access record"] .record-lines,
+.record-sheet[data-record-kind="Receipt"] .record-lines {
+  font-family: var(--record-mono);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.record-sheet[data-record-kind="Photograph"] .record-id {
+  border-block-end: 1px solid var(--paper-muted);
+  padding-block-end: 0.6rem;
+}
+.case-body:focus { outline: none; }
+
+:root { --record-mono: ui-monospace, "SFMono-Regular", Consolas, monospace; }

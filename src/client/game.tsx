@@ -107,14 +107,16 @@ export function Game() {
   }, []);
 
   async function act(action: 'join' | 'move', input?: object) {
-    if (generation.current % 2) return;
+    if (generation.current % 2) return false;
     generation.current++;
     setBusy(true);
     setError('');
     try {
       accept(await requestCase(action, input));
+      return true;
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Reddit could not save that change.');
+      return false;
     } finally {
       generation.current++;
       setBusy(false);
