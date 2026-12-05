@@ -1,5 +1,6 @@
 import { navigateTo, showLoginPrompt } from '@devvit/web/client';
 import { useEffect, useRef, useState } from 'react';
+import { PlayGuide, practicePost } from './play-guide';
 import { CaseExtras } from './case-extras';
 import type { CaseView, Evidence, Verdict } from '../shared/case';
 
@@ -46,9 +47,10 @@ function EvidenceBoard({ view, send, busy, initialRecord }: { view: CaseView; se
 
   return <>
     <h2>Evidence desk</h2>
+    {!view.reveal && item?.source === 'private' && <p className="desk-note">Only you can read this record until you share it. Other investigators may have the detail you’re missing.</p>}
     <p className="evidence-tally" aria-live="polite"><span><strong>{view.sharedCount}</strong> shared</span><span><strong>{view.archiveCount}</strong> by the archive</span></p>
     <div className="record-index" aria-label="Case records">
-      {view.evidence.map((entry) => <button className="record-tab" type="button" key={entry.id}
+      {view.evidence.map((entry) => <button className="record-tab" type="button" key={entry.id} data-source={entry.source}
         disabled={!entry.record} aria-pressed={entry.id === item?.id}
         onClick={() => { setSelected(entry.id); setSharePreview(false); setCopyState(''); }}>
         <strong>{entry.id}</strong><span>{sourceLabel(entry, view)}</span>
@@ -88,6 +90,7 @@ function PersonalBoard({ view, send, busy }: { view: CaseView; send: Send; busy:
   const linked = !!view.board?.links.some((pair) => pair.includes(left) && pair.includes(right));
   return <>
     <h2>My investigation board</h2>
+    <p>Choose two records to check details side by side. Your pins, suspicions and links are private.</p>
     <p>Pinned {view.board?.pins.join(', ') || 'None'} · Suspicious {view.board?.suspects.join(', ') || 'None'}</p>
     <div className="compare-select">
       {([{ name: 'First record', value: left, set: setLeft }, { name: 'Second record', value: right, set: setRight }]).map((field) =>
@@ -95,7 +98,7 @@ function PersonalBoard({ view, send, busy }: { view: CaseView; send: Send; busy:
           <option value="">Choose a record</option>{records.map((record) => <option key={record.id} value={record.id}>{record.id} · {record.title}</option>)}
         </select></label>)}
     </div>
-    <div className="comparison">{first && <RecordSheet record={first} />}{second && second.id !== first?.id && <RecordSheet record={second} />}</div>
+    <div className="comparison" data-linked={linked || undefined}>{first && <RecordSheet record={first} />}{second && second.id !== first?.id && <RecordSheet record={second} />}</div>
     {first && second && first.id !== second.id && !view.reveal && <button className="quiet" disabled={busy}
       onClick={() => void send({ kind: 'link', refs: [first.id, second.id], enabled: !linked })}>
       {linked ? 'Remove contradiction link' : 'Link as possible contradiction'}
@@ -140,7 +143,7 @@ function VerdictForm({ view, send, busy, now, inspect }: { view: CaseView; send:
       <button className="quiet" disabled={busy} onClick={() => void send({ kind: 'draft', verdict: draft }).then((saved) => { if (saved) setSavedDraft(draft); })}>Save draft</button>
       <button disabled={busy || !ready} onClick={() => setReview(true)}>Review verdict</button>
     </div> : <section className="review-panel"><h3>Lock this verdict?</h3>
-      <p>You selected Record {draft.lie} and cited {draft.support.join(', ')}. A locked verdict is final.</p>
+      <p>A locked verdict is final. Check the record, your explanation, and the evidence below.</p><dl className="verdict-receipt"><div><dt>The lie</dt><dd>Record {draft.lie} · {available.find(({id}) => id === draft.lie)?.record?.title}</dd></div><div><dt>Your evidence</dt><dd>{available.filter(({id}) => draft.support.includes(id)).map(({id, record}) => `${id} · ${record?.title}`).join(' / ')}</dd></div></dl>
       <ul>{view.questions.map((question) => <li key={question.id}>{question.options.find((option) => option.id === draft.answers[question.id])?.text}</li>)}</ul>
       <div className="actions"><button disabled={busy} onClick={() => void send({ kind: 'lock', verdict: draft, confirmed: true })}>Lock final verdict</button>
         <button className="quiet" onClick={() => setReview(false)}>Edit verdict</button></div>
@@ -217,9 +220,12 @@ export function Investigation({ view, send, join, busy, now, error }: {
   }
   const remaining = view.nextArchiveAt ? Math.max(0, Math.ceil((view.nextArchiveAt - now) / 1000)) : undefined;
   const assigned = !!view.assignment;
+  const visibleCount = view.evidence.filter((entry) => entry.record).length;
+  const privateRecord = view.evidence.some((entry) => entry.id === view.assignment && entry.source === 'private');
+  const stage = view.reveal || view.locked ? 3 : !assigned ? 0 : visibleCount < 3 ? 1 : 2;
   return <main className="investigation">
     <header className="case-header">
-      <div className="brand-line"><img src="/brand/faultline-mark-dark.svg" width="28" height="28" alt="" /><span>Faultline</span></div>
+      <div className="case-mast"><div className="brand-line"><img src="/brand/faultline-mark-dark.svg" width="28" height="28" alt="" /><span>Faultline</span></div><PlayGuide kind={view.kind} /></div>
       <p className="record-id">{view.kind === 'daily' ? `Daily case ${String(view.number).padStart(2, '0')}` : view.kind === 'practice' ? 'Practice case' : 'Collaboration test'}</p>
       <h1>{view.brief.title}</h1>
       <p>{view.kind === 'practice' ? 'The truth is revealed as soon as you lock your practice verdict.' :
@@ -231,26 +237,43 @@ export function Investigation({ view, send, join, busy, now, error }: {
           onClick={() => open(name)}>{name}</button>)}
       {view.reveal && <button className="quiet" aria-current={showReveal ? 'page' : undefined} onClick={() => { moveFocus.current = !showReveal; setShowReveal(true); }}>Reveal</button>}
     </nav>
+    <div className="case-workspace">
+    <aside className="case-trail" aria-label="Investigation progress">
+      <ol>{['Brief', 'Gather', 'Decide', 'Reveal'].map((label, index) => <li key={label} data-done={index < stage || undefined}
+        aria-current={stage === index ? 'step' : undefined}><span aria-hidden="true">{index < stage ? '✓' : index + 1}</span>{label}</li>)}</ol>
+      <p className="trail-count"><strong>{visibleCount} / {view.evidence.length}</strong> records you can read</p>
+      {assigned && !view.reveal && !view.locked && <div className="trail-action">
+        <p>{privateRecord ? 'Share your record to give others another clue.' : visibleCount < 3 ? 'Look for a player share or the next Archive Release.' : 'Check for a contradiction and cite records that support your verdict.'}</p>
+        {privateRecord && tab !== 'Evidence' && <button className="quiet" onClick={() => open('Evidence', view.assignment)}>Open your record</button>}
+        {!privateRecord && visibleCount < 3 && tab !== 'Evidence' && <button className="quiet" onClick={() => open('Evidence')}>Check for evidence</button>}
+        {!privateRecord && visibleCount >= 3 && tab === 'Evidence' && <button className="quiet" onClick={() => open('My board')}>Compare evidence</button>}
+        {!privateRecord && visibleCount >= 3 && tab === 'My board' && <button className="quiet" onClick={() => open('Verdict')}>Prepare a verdict</button>}
+      </div>}
+    </aside>
     <section className="case-body" ref={panel} tabIndex={-1} aria-label="Investigation panel">
       {error && <p role="alert">{error}</p>}
       {(assigned || view.kind !== 'practice') && remaining !== undefined && !view.reveal &&
-        <p className="archive-note">Next archive release in {remaining < 90 ? `${remaining}s` : `${Math.ceil(remaining / 60)} min`}</p>}
+        <p className="archive-note"><strong>Next Archive Release in {timeLeft(remaining * 1000)}.</strong> The archive opens missing records on a schedule.</p>}
       {view.reveal && showReveal ? <><Reveal reveal={view.reveal} inspect={(id) => open('Evidence', id)} />{view.kind === 'daily' && <aside className="archive-note">
         <p>New cases open at midnight UTC. Next daily reset in {timeLeft(86_400_000 - now % 86_400_000)}.</p>
         <button className="quiet" onClick={() => open('Archive')}>Browse the case archive</button>
       </aside>}</> : tab === 'Briefing' ? <>
         <h2>Incident briefing</h2><p className="lede">{view.brief.intro}</p>
         <p className="brief-identity">Five official records. Exactly one contains a lie.</p>
-        <ul>{view.brief.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
         {!assigned && !view.reveal && <>
-          <ol className="first-steps"><li>Receive one private record.</li><li>Share and compare evidence.</li><li>Find the lie and file your verdict.</li></ol>
           {view.signedIn ? <button disabled={busy} onClick={() => void join().then((joined) => { if (joined) open('Evidence'); })}>Begin investigation</button>
             : <button type="button" onClick={() => showLoginPrompt()}>Sign in to receive evidence</button>}
+          <ol className="first-steps"><li><strong>Get your record.</strong> Different investigators can start with different clues.</li><li><strong>Trade knowledge.</strong> Share your record and compare it with other discoveries.</li><li><strong>Find the lie.</strong> Cite the records that support what you think happened.</li></ol>
         </>}
+        <ul>{view.brief.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
         {assigned && <button onClick={() => open('Evidence', view.assignment)}>Inspect Record {view.assignment}</button>}
-        {view.kind !== 'practice' && <button className="quiet secondary" onClick={() => navigateTo(view.discussion)}>Reddit discussion</button>}
+        {view.kind !== 'practice' && <div className="actions">
+          <button className="quiet" onClick={() => navigateTo(view.discussion)}>Reddit discussion</button>
+          {!view.reveal && <button className="quiet" onClick={() => navigateTo(practicePost)}>Try the 2-minute practice</button>}
+        </div>}
       </> : tab === 'Evidence' ? <EvidenceBoard key={focusedRecord} view={view} send={send} busy={busy} initialRecord={focusedRecord} /> :
         tab === 'My board' ? <PersonalBoard view={view} send={send} busy={busy} /> : tab === 'Verdict' ? <VerdictForm view={view} send={send} busy={busy} now={now} inspect={() => open('Evidence')} /> : <CaseExtras key={tab} panel={tab} signedIn={view.signedIn} />}
     </section>
+    </div>
   </main>;
 }

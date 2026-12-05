@@ -165,3 +165,5 @@ vite.config.ts.timestamp-*
 /video/exports/
 /video/public/footage/
 /verification/phase6-local/
+
+/verification/onboarding-local/

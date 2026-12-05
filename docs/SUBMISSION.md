@@ -47,3 +47,5 @@ Obtain independent regular-user evidence, verify the judge installation and publ
 Technologies include Reddit Devvit Web, Redis, React, TypeScript, Hono, Vite, Zod, Playwright, Remotion, and FFmpeg.
 
 The current links, moderation steps and rules-described private option are in [Judge access](JUDGE_ACCESS.md). Release gates and individual acceptance requirements are in the [traceability matrix](REQUIREMENTS_TRACEABILITY.md). The complete video requires explicit owner authorization after hosted UI review.
+
+The independent player-facing tutorial uses clearly labeled local gameplay and has its own [source and instructions](PLAYER_TUTORIAL.md). The [Start Here draft](START_HERE_DRAFT.md) awaits moderator approval. The competition demo remains separately gated and its opening and closing were kept.

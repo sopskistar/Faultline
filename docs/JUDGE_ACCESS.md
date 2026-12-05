@@ -2,8 +2,10 @@
 
 - Devvit app listing: https://developers.reddit.com/apps/faultline-game
 - Development subreddit: https://www.reddit.com/r/faultline_game_dev/
-- Current daily at the December 4 UTC checkpoint: https://www.reddit.com/r/faultline_game_dev/comments/1yc9gra/
-- Previous daily: https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/
+- December 5 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yd3bvu/
+- Current collaboration test, The Lantern at Window Three: https://www.reddit.com/r/faultline_game_dev/comments/1yd31p6/
+- December 4 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yc9gra/
+- December 3 historical case: https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/
 - Hosted practice: https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/
 - GitHub: https://github.com/sopskistar/one-lie
 

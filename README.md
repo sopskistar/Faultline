@@ -56,3 +56,5 @@ Unreleased production content lives in the owner-local, Git-ignored case pack. T
 Faultline stores minimal Reddit identity and investigation data in the installation. Profile management supports erasure. Report issues without account or authorization details through the [GitHub issue tracker](https://github.com/sopskistar/one-lie/issues). See [data practices and limitations](docs/SECURITY.md) and [verification](docs/VERIFICATION.md).
 
 Original project code uses MIT. Adapted starter files retain the [Reddit BSD-3-Clause notice](docs/DEVVIT_STARTER_LICENSE.md). See [asset credits](docs/ASSET_LICENSES.md).
+
+New investigators can open **How to play** inside a case. The [player tutorial edit and storyboard](docs/PLAYER_TUTORIAL.md) cover the same flow using the public practice mystery.

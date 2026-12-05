@@ -68,3 +68,14 @@ The production pack backup is the owner-local, Git-ignored archive `private/faul
 | Final demo | BLOCKED | Owner authorization and genuine hosted gameplay footage still required. Existing opening and closing clips are preserved. |
 
 Signed-out Chromium hit Reddit’s network-security interstitial on the daily and practice post URLs. That result does not verify interactive access. The owner or an independent tester can complete the browser checks from a regular Reddit session.
+
+## December 5 continuation
+
+- **VERIFIED, owner-attested hosted assignment.** The owner confirmed that the two recordings used distinct signed-in Reddit accounts on the same Lantern collaboration post, https://www.reddit.com/r/faultline_game_dev/comments/1yd31p6/. The reported PC view showed Record A, Caretaker’s morning memo, and the mobile view showed Record B, Window three sensor strip. Raw recordings were outside the workspace at recovery. The confirmation establishes different starting records. Moderator status, assignment persistence and cross-account mutations require separate evidence.
+- **VERIFIED, additional hosted rollover.** The scheduler logged the December 4 post at 23:45:03 UTC, the December 5 interactive post `t3_1yd3bvu` at 00:00:03 UTC and its reuse at 00:15:03 UTC. The same log reports moderator creation of collaboration post `t3_1yd31p6` at 23:46:34 UTC.
+- **BLOCKED, remaining signed-in checks.** Ordinary player access, refresh and pre-share privacy, both share directions, unique counts, private board persistence and isolation, native Reddit discussion, independent locks, hosted practice reveal and December 3 reveal/archive are covered by [the participant protocol](TWO_ACCOUNT_TEST.md).
+
+- **VERIFIED, local first-player flow.** All 20 gameplay tests passed. TypeScript, strict lint, production validation and build, and the client content scan passed. Chromium exercised seven inline widths, guidance open/reopen, keyboard dismissal and focus return, object-level record provenance, board comparison/linking, verdict review/lock, reveal and reduced motion. Rendered 390 and 1440 px layouts were inspected. Hallmark reported zero floor findings. Impeccable’s static pass flagged one inline-start border used for the private-record explainer. Manual review kept it as a brief evidence cue.
+- **VERIFIED, Devvit installation.** CLI upload and explicit in-place install succeeded for 0.1.4. The install list independently confirmed `faultline-game@0.1.4` and the Admin Helper.
+
+At 00:27:35 UTC the 0.1.4 upgrade log retained the December 5 post `t3_1yd3bvu` and reported the subreddit public with two members. The four existing post URLs returned HTTP 200. Those link checks do not establish signed-in gameplay. The fresh npm audit added an upstream glob advisory. See [security and applicability](SECURITY.md).

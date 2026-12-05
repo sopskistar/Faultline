@@ -72,3 +72,11 @@ Scope is the owner-local 31-section master brief and the December 4 Phase 6 cont
 | 29 Submission package | Listing, subreddit and posts, repo, documentation, clips and asset ledger | BLOCKED | Judge visibility, hosted player proof and owner-authorized completed video |
 | 30 Final acceptance | Detailed gameplay rows, real and local evidence separated | BLOCKED | Open hosted product gates above forbid submission-ready status |
 | 31 Final reporting | `PROGRESS.md`, `VERIFICATION.md`, decision record and checkpoint report | IMPLEMENTED | Deliver Phase 6 checkpoint with evidence paths, versions and remaining owner actions |
+
+## First-player continuation
+
+| Requirement | Implementation | Status | Evidence and remaining check |
+|---|---|---|---|
+| Skippable briefing and replayable guidance (§17B) | `src/client/play-guide.tsx`, contextual rail in `investigation.tsx` | VERIFIED | Local Chromium opens, dismisses and reopens the guide by name and tests focus restoration. Independent hosted comprehension remains to be checked. |
+| Evidence source, comparison and verdict review (§17D–I) | Styled record sources, private-board guidance and review receipt | VERIFIED | Local private, shared, comparison, linked, verdict and waiting states are captured. Owner confirmed distinct initial A/B assignments on the same hosted post using two accounts. Traffic from a confirmed ordinary player and the rest of the collaboration flow remain outstanding. |
+| Tutorial and Reddit onboarding | `video/tutorial.tsx`, `docs/START_HERE_DRAFT.md` | IMPLEMENTED | Separate player guide capture and draft. Moderator approval required for publishing. |

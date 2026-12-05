@@ -53,3 +53,15 @@
 **Baseline.** `12c1b54` is the Phase 6 input revision. Hosted 0.1.2 supplied the December 4 rollover evidence. Code checkpoint `c412e08` was pushed and installed in place as 0.1.3. At 07:04:34 UTC the upgrade reconciled to the existing December 4 post without creating another daily mapping.
 
 **Next steps and owner actions.** Check Mod Mail for the public-status decision if needed. Invite one ordinary tester and run the [two-account test](TWO_ACCOUNT_TEST.md) with a fresh rehearsal post. Approve the tester through Mod Tools only if the community is private when they join. Open the prior daily and Archive while signed in, capture hosted desktop and mobile views privately, and return the actual results. Judge sign-off and a complete video require their separate approvals. Opening and closing clips are preserved.
+
+## Phase 6 first-player continuation — December 5, 2026 UTC
+
+**Recovered checkpoint.** The clean local and upstream starting revision was `aed0a44`. Devvit independently confirmed the existing developer account and installed version 0.1.3. The master brief, private pack and two backup archives, previous captures, official-demo source and opening and closing clips were preserved. The previous work had verified the first rollover and public subreddit status. The current official deadline is December 8 at 6 p.m. Pacific Standard Time, equivalent to December 9 at 3 a.m. WAT.
+
+**Owner evidence.** The owner confirmed the PC and mobile recordings were two distinct accounts on the same Lantern collaboration post. The two assigned letters were A and B. Source files were not found in the intended private evidence directory. No other multiplayer test is inferred from the recordings.
+
+**Implemented.** Briefing action grouping, replayable guide, progress and next-action rail, record provenance and archive explanation, desktop dossier composition, differentiated record treatments, comparison link indicator and detailed verdict receipt. Kept game state, scoring and Redis writes on the existing paths. Prepared a separate player tutorial edit and Start Here post for owner review.
+
+**Next steps.** Run [the remaining owner and independent tester checks](TWO_ACCOUNT_TEST.md), capture the signed-in improved interface, and keep publishing subject to the separate tutorial-post, competition-demo and submission approvals.
+
+**Hosted and local results.** The December 5 rollover opened at 00:00:03 UTC. Devvit confirmed 0.1.4 on the same installation. The 00:27:35 UTC upgrade kept the same daily post and confirmed public venue status. Twenty automated tests and seven-width Chromium testing passed. [Verification](VERIFICATION.md) · [security](SECURITY.md)

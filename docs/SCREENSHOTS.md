@@ -23,3 +23,7 @@ Tablet launch is `/home/sopski/projects/one-lie/verification/phase6-local/launch
 ## Hosted captures
 
 The signed-in Reddit captures are pending. Signed-out Chromium reached Reddit’s network-security interstitial for the live daily and practice links. Interstitial images are excluded from the UI evidence. Store them in `/home/sopski/projects/one-lie/verification/private/phase6-hosted/` with the same state names and a desktop, tablet or mobile suffix. Capture the Reddit shell for the inline view. Use a practice or finished case for reconstruction imagery. Keep private records and personal board screenshots out of Git and public review material.
+
+## First-player continuation
+
+The updated built UI is in `/home/sopski/projects/one-lie/verification/onboarding-local/`. Use the same filenames and viewport suffixes in the preceding table. Additional states are `practice-briefing-390.png`, `practice-briefing-1440.png`, `contradiction-link-390.png` and `contradiction-link-1440.png`. The onboarding files show the replayable guide, and the verdict files show the review before lock. The local gallery and tutorial capture only the public case or controlled test presentations. The signed-in hosted destination remains `verification/private/phase6-hosted/`.

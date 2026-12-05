@@ -13,6 +13,8 @@ import { memoryStore } from './fixtures/store.ts';
 const definition = caseSchema.parse(JSON.parse(await readFile('src/server/cases/public/practice.json', 'utf8')));
 const folder = resolve(process.env.FAULTLINE_SCREENSHOTS ?? '/tmp/faultline-browser');
 await mkdir(folder, { recursive: true });
+const tutorialFolder = process.env.FAULTLINE_TUTORIAL_CAPTURES;
+if (tutorialFolder) await mkdir(tutorialFolder, { recursive: true });
 const assets = resolve(process.env.FAULTLINE_CLIENT_DIR ?? 'dist/client');
 const mime: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp',
@@ -51,6 +53,10 @@ try {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.screenshot({ path: `${folder}/${name}-1440.png`, fullPage: true });
     if (old) await page.setViewportSize(old);
+  }
+  async function tutorialShot(name: string, locator: ReturnType<typeof page.locator>) {
+    if (!tutorialFolder) return;
+    await locator.screenshot({ path: `${tutorialFolder}/${name}.png`, animations: 'disabled', style: name === 'review' ? '.verdict-receipt dd, .review-panel li { visibility: hidden; }' : undefined });
   }
   let rejectJoin = false;
   await page.route('**/api/archive', (route) => route.fulfill({ json: { cases: [
@@ -116,7 +122,17 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url + '/game.html');
   assert.ok(await contrast('.case-header p', '.case-header') >= 4.5);
+  await page.getByRole('button', { name: 'How to play' }).click();
+  const guide = page.getByRole('dialog', { name: 'How to play' });
+  await guide.getByText('Open your private record', { exact: true }).waitFor();
   await capture('onboarding');
+  await page.keyboard.press('Escape');
+  await guide.waitFor({ state: 'hidden' });
+  assert.ok(await page.getByRole('button', { name: 'How to play' }).evaluate((button) => button === document.activeElement));
+  await page.getByRole('button', { name: 'How to play' }).click();
+  await guide.getByRole('button', { name: 'Back to the case' }).click();
+  await guide.waitFor({ state: 'hidden' });
+  await capture('practice-briefing');
   rejectJoin = true;
   await page.getByRole('button', { name: 'Begin investigation' }).click();
   await page.getByRole('alert').waitFor();
@@ -129,9 +145,12 @@ try {
   assert.ok(await contrast('.record-tab:disabled span', '.record-tab:disabled') >= 4.5);
   assert.ok(await contrast('.record-sheet li', '.record-sheet') >= 4.5);
   await capture('private-evidence');
+  await tutorialShot('private-a', page.locator('.record-sheet'));
   await page.getByRole('button', { name: 'Share evidence' }).click();
+  await tutorialShot('share-confirm', page.locator('.review-panel'));
   await page.getByRole('button', { name: 'Confirm share' }).click();
   await page.getByText('Practice share', { exact: true }).waitFor();
+  await tutorialShot('shared', page.locator('.record-index'));
 
   now += 80_000;
   await page.reload();
@@ -145,10 +164,14 @@ try {
   await page.getByLabel('Second record').selectOption('E');
   await page.getByRole('button', { name: 'Link as possible contradiction' }).click();
   await page.getByText('Record B and record E').waitFor();
+  await capture('contradiction-link');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.screenshot({ path: `${folder}/comparison-390.png`, fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: `${folder}/comparison-1440.png`, fullPage: true });
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await tutorialShot('compare', page.locator('.comparison'));
+  await page.setViewportSize({ width: 1440, height: 1000 });
 
   await page.getByRole('button', { name: 'Verdict', exact: true }).click();
   await page.getByRole('radio', { name: /A · Caretaker/ }).check();
@@ -164,6 +187,9 @@ try {
   assert.ok(await page.getByRole('radio', { name: /indoor exhibit/ }).isChecked());
   await page.getByRole('button', { name: 'Review verdict' }).click();
   await capture('verdict');
+  await page.setViewportSize({ width: 720, height: 800 });
+  await tutorialShot('review', page.locator('.review-panel'));
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('button', { name: 'Lock final verdict' }).click();
   await page.getByRole('heading', { name: 'The reconstruction' }).waitFor();
   await page.getByText('100 / 100').waitFor();
@@ -205,6 +231,46 @@ try {
   await page.getByRole('button', { name: 'Verdict', exact: true }).click();
   await page.getByRole('heading', { name: 'Verdict on file' }).waitFor();
   await capture('waiting');
+  await page.setViewportSize({ width: 760, height: 820 });
+  await tutorialShot('waiting', page.locator('.review-panel'));
+  if (tutorialFolder) {
+    await page.goto(url + '/splash.html');
+    await page.getByRole('button', { name: 'Investigate' }).waitFor();
+    await tutorialShot('launch', page.locator('.case-cover-copy'));
+
+    await page.goto(url + '/game.html');
+    await page.getByRole('heading', { name: 'Incident briefing' }).waitFor();
+    await tutorialShot('brief', page.locator('.case-body'));
+    // Drive the same service with an independent fixture identity. Capture browser
+    // output only. This does not create or impersonate any Reddit user.
+    now = started + 65_000;
+    const second = await browser.newPage({ viewport: {width: 760, height: 820} });
+    await second.route('**/api/case/**', async (route) => {
+      const secondUser = 'fixture-other';
+      const action = new URL(route.request().url()).pathname.split('/').at(-1);
+      if (action === 'join') await joinCase(store, position.postId, secondUser, position.instance, ids, () => now);
+      if (action === 'move') await applyMove(store, position, secondUser, route.request().postDataJSON() as Move, () => now);
+      await route.fulfill({ json: { state: await getView(store, position, secondUser, now) } });
+    });
+    position.postId = 't3_tutorial';
+    position.instance = { ...position.instance, kind: 'test' };
+    position.definition = definition;
+    await page.goto(url + '/game.html');
+    await page.getByRole('button', { name: 'Begin investigation' }).click();
+    await page.getByText('Your private evidence', { exact: true }).waitFor();
+    await second.goto(url + '/game.html');
+    await second.getByRole('button', { name: 'Begin investigation' }).click();
+    await second.getByRole('heading', { name: 'Window three sensor strip' }).waitFor();
+    assert.equal(await second.getByRole('button', { name: /A Undiscovered/ }).count(), 1);
+    await tutorialShot('private-b', second.locator('.record-sheet'));
+    await page.getByRole('button', { name: 'Share evidence' }).click();
+    await page.getByRole('button', { name: 'Confirm share' }).click();
+    await second.reload();
+    await second.getByRole('button', { name: 'Evidence', exact: true }).click();
+    await second.getByText('Community discovery', { exact: true }).waitFor();
+    await tutorialShot('receives-a', second.locator('.record-index'));
+    await second.close();
+  }
   assert.deepEqual(errors, []);
   console.log('Browser checks passed at seven widths. Practice share, archive access, pin, comparison, link, persistent draft, verdict and reconstruction passed using local service fixtures.');
 } finally {

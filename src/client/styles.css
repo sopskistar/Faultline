@@ -103,6 +103,7 @@ button + .secondary {
   --night: #242526;
   --inverse-focus: #f3be7f;
   --shadow: rgba(23, 26, 28, 0.16);
+  --dossier-backdrop: rgba(23, 26, 28, 0.72);
 }
 
 .case-cover {
@@ -345,3 +346,56 @@ button:is(.quiet, .record-tab):disabled {
 .case-body:focus { outline: none; }
 
 :root { --record-mono: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+
+/* The investigation rail follows available evidence, not a mandatory path. */
+.case-mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+button.case-help { color: var(--paper-light); background: transparent; border-color: var(--border); }
+button.case-help:focus-visible { outline-color: var(--inverse-focus); }
+.case-header { padding-block: clamp(1rem, 3vw, 2rem); }
+.case-header .record-id { margin-block-start: 0.75rem; }
+.case-header h1 { font-size: clamp(2rem, 6.2vw, 3.65rem); }
+.case-workspace { display: grid; gap: 0; }
+.case-trail { border-block-end: 1px solid var(--border); padding: 0.65rem clamp(1rem, 5vw, 3rem); }
+.case-trail ol { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; list-style: none; }
+.case-trail li { display: flex; gap: 0.35rem; align-items: center; color: var(--secondary); font-size: 0.82rem; }
+.case-trail li span { display: grid; place-items: center; border: 1px solid var(--border); inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; }
+.case-trail li[aria-current] { color: var(--ink); font-weight: 750; }
+.case-trail li[aria-current] span { color: var(--paper-light); background: var(--ink); border-color: var(--ink); }
+.trail-count, .trail-action p { margin: 0.45rem 0; font-size: 0.9rem; }
+.trail-action button { font-size: 0.92rem; }
+.first-steps { display: grid; gap: 0.4rem; font-weight: 450; }
+.desk-note { border-inline-start: 3px solid var(--brass); padding-inline-start: 0.7rem; }
+.record-tab[data-source="private"] { border-block-start: 3px solid var(--ink); }
+.record-tab[data-source="shared"] { border-block-start: 3px solid var(--brass); }
+.record-tab[data-source="archive"] { border-block-start: 3px double var(--brass); }
+.record-sheet { animation: scene-in 220ms ease-out both; }
+.record-sheet[data-record-kind="Statement"] .record-lines { font-family: var(--display); font-size: 1.1rem; }
+.record-sheet[data-record-kind="Receipt"] .record-lines { border-block: 2px dotted var(--border); }
+.record-sheet[data-record-kind="Photograph"] img { background: var(--night); border: 0.25rem solid var(--night); box-sizing: border-box; }
+.comparison[data-linked] { border-block-end: 3px solid var(--focus); margin-block-end: 0.65rem; }
+.verdict-receipt { border-block: 1px dashed var(--border); padding-block: 0.7rem; }
+.verdict-receipt dt { font-weight: 700; }
+.verdict-receipt dd { margin: 0 0 0.5rem; }
+.play-guide { padding: 0; border: 1px solid var(--brass); color: var(--ink); background: var(--paper-light); max-inline-size: min(33rem, calc(100% - 2rem)); max-block-size: 85dvh; }
+.play-guide::backdrop { background: var(--dossier-backdrop); }
+.guide-inner { padding: clamp(1rem, 4vw, 2rem); }
+.guide-inner h2 { margin: 0; font: 400 2rem var(--display); }
+.guide-inner ol { padding-inline-start: 1.45rem; }
+.guide-inner li { padding: 0.35rem 0 0.45rem; }
+.guide-inner li span { display: block; color: var(--secondary); }
+@media (min-width: 56rem) {
+  .investigation { max-inline-size: 72rem; }
+  .case-workspace { grid-template-columns: minmax(13rem, 1fr) minmax(0, 4fr); }
+  .case-trail { padding: 1.6rem 1rem 1.35rem 2rem; border-block: 0; border-inline-end: 1px solid var(--border); }
+  .case-trail ol { flex-direction: column; gap: 0.55rem; }
+  .case-body { padding-inline: clamp(1.5rem, 4vw, 3rem); min-inline-size: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-sheet { animation: none; }
+}
+.guide-inner h2:focus { outline: none; }
+@media (max-width: 40rem) {
+  .guide-inner li { padding-block: 0.25rem; }
+  .guide-inner ol { margin-block: 0.55rem; }
+  .case-body > .archive-note:first-child { margin-block-start: 0; }
+}

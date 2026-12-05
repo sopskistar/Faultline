@@ -20,3 +20,8 @@
 - Improve five case editions while preserving every issued instance and its answers. On administrator reconciliation, only a future slot can advance to the latest edition of its existing case ID.
 - Reserve new collaboration rehearsals for moderator creation. Both starting fragments stay private during the initial test window. Separate, clearly labeled archive releases allow verdict rehearsal well before the window closes.
 - Use the existing private subreddit with its installed Admin Helper as the rules-described fallback while the owner checks the public access request. A consenting ordinary tester can be approved independently.
+
+## 2026-12-05 first-player continuation
+
+- Keep the briefing skippable and put the first action directly after the premise. Use a replayable keyboard-accessible guide and add a player-driven progress rail. The guidance uses evidence the server already authorized and introduces no new game or profile data.
+- Keep the player tutorial as a separate composition with labeled local gameplay. Preserve the original competition edit, its title exports and its explicit approval gate.
