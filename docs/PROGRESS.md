@@ -58,10 +58,12 @@
 
 **Recovered checkpoint.** The clean local and upstream starting revision was `aed0a44`. Devvit independently confirmed the existing developer account and installed version 0.1.3. The master brief, private pack and two backup archives, previous captures, official-demo source and opening and closing clips were preserved. The previous work had verified the first rollover and public subreddit status. The current official deadline is December 8 at 6 p.m. Pacific Standard Time, equivalent to December 9 at 3 a.m. WAT.
 
-**Owner evidence.** The owner confirmed the PC and mobile recordings were two distinct accounts on the same Lantern collaboration post. The two assigned letters were A and B. Source files were not found in the intended private evidence directory. No other multiplayer test is inferred from the recordings.
+**Owner evidence.** The owner confirmed the PC and mobile recordings were two distinct accounts, including at least one ordinary non-moderator, on the same 0.1.3 Lantern collaboration post. The two assigned letters were A and B. Source files were not found in the intended private evidence directory. No other multiplayer test is inferred from the recordings.
 
 **Implemented.** Briefing action grouping, replayable guide, progress and next-action rail, record provenance and archive explanation, desktop dossier composition, differentiated record treatments, comparison link indicator and detailed verdict receipt. Kept game state, scoring and Redis writes on the existing paths. Prepared a separate player tutorial edit and Start Here post for owner review.
 
 **Next steps.** Run [the remaining owner and independent tester checks](TWO_ACCOUNT_TEST.md), capture the signed-in improved interface, and keep publishing subject to the separate tutorial-post, competition-demo and submission approvals.
 
 **Hosted and local results.** The December 5 rollover opened at 00:00:03 UTC. Devvit confirmed 0.1.4 on the same installation. The 00:27:35 UTC upgrade kept the same daily post and confirmed public venue status. Twenty automated tests and seven-width Chromium testing passed. [Verification](VERIFICATION.md) · [security](SECURITY.md)
+
+**Released source.** GitHub confirmed the onboarding and tutorial source push at `0ad89ba`. The deployed 0.1.4 program is the client code in this revision. The separate player tutorial passed landscape render verification. Its [handoff](PLAYER_TUTORIAL.md) includes a spoiler-safe review copy and subtitles.

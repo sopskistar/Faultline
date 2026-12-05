@@ -22,3 +22,16 @@ The tester needs a Reddit account, a browser or the Reddit app, and your invitat
 ## Report back
 
 Send the fresh post URL, evidence letters, counts, the time in UTC or your timezone, and which steps passed or failed. For screenshot coverage, capture the required screens on a phone and a desktop when available. Keep private evidence and boards in private attachments. Share solution screenshots only from practice or completed cases. Confirm explicitly that the recordings and test used two distinct signed-in accounts. Participant usernames are optional. No account credentials, session data, browser exports or tokens are needed.
+
+### What to capture for verification
+
+| Check | Capture to keep privately |
+|---|---|
+| Assignment and refresh | From both accounts, capture **Evidence** with your record letter and the other account's unopened slot. After refresh, capture both again. |
+| Two-way sharing and counts | Capture the desk before either share, after each confirmation, and after reopening. Keep the visible **shared** count in frame. |
+| Board isolation and native discussion | Capture each player's **My board** after reopening. Include the two selected records, saved connection and markers on the account that made them. Capture Reddit opening the original thread via **Open Reddit discussion**. |
+| Independent verdicts | Capture **Verdict on file** from each account after refresh. A completed review screen is useful if both players consent. |
+| Hosted practice and historical archive | Capture the practice **The reconstruction** and score. Capture the December 3 reconstruction and the **Archive** entry on a completed case. |
+| First-player experience | On desktop and phone, capture the real inline Reddit shell, the **How to play** guide, the briefing and the evidence desk. Use the layout checklist in [screenshots](SCREENSHOTS.md) for the other requested views. |
+
+Place approved recordings and images in `verification/private/phase6-hosted/` or send them privately. Redact identity information before sharing any capture beyond the participants.

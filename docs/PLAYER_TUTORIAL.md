@@ -19,3 +19,13 @@ The original narration and captions are in [tutorial-scenes.json](../video/tutor
 Build the game, then run `FAULTLINE_SCREENSHOTS=verification/onboarding-local FAULTLINE_TUTORIAL_CAPTURES=video/exports/tutorial-captures npm run test:browser`. Run `node video/tutorial-audio.mjs` for audio and WebVTT. In a temporary Remotion workspace copy `tutorial.tsx` and `tutorial-scenes.json`, put the captured PNGs in `public/captures/`, put the WAVs in `public/audio/`, and put the Faultline dark logo in `public/brand/`. Reuse the installed Creative Studio Remotion dependencies. Render composition `FaultlineTutorial` for landscape or `FaultlineTutorialPortrait` for portrait. Keep exports under `video/exports/`.
 
 The tutorial post awaits the owner’s approval. See [the complete post draft and pinning steps](START_HERE_DRAFT.md).
+
+## Verified landscape handoff
+
+- MP4 at `/home/sopski/projects/one-lie/video/exports/faultline-how-to-play.mp4`.
+- WebVTT at `/home/sopski/projects/one-lie/video/exports/tutorial-audio/tutorial.vtt`.
+- Preview at `/home/sopski/projects/one-lie/video/exports/tutorial-qa/landscape-contact-sheet.jpg`.
+
+FFprobe measured 64.000 seconds, 1920×1080, 30 fps H.264 video, and stereo AAC at 48 kHz. FFmpeg decoded the full file without errors or black-gap detections. The narration measured −19.2 dBFS mean and −5.0 dBFS peak. Manual review checked representative frames from all seven scenes, including legible captions and the concealed verdict choices.
+
+The mobile companion is `/home/sopski/projects/one-lie/video/exports/faultline-how-to-play-portrait.mp4`. It is a vertical re-layout at 540×960, 30 fps, 64.000 seconds, with the same stereo AAC narration. The mobile renderer samples the editorial motion at 6 fps and packages it in a 30 fps MP4. The landscape cut is the primary upload asset.
