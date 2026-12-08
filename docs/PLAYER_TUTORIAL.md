@@ -19,3 +19,5 @@ Narration uses the same Kokoro `am_michael` voice as the competition cut. The or
 Follow the game capture and Kokoro procedure in [the demo rebuild instructions](VIDEO_STORYBOARD.md) with `tutorial-scenes.json`. Render `tutorial.tsx` composition `FaultlineTutorial` in landscape or `FaultlineTutorialPortrait --scale=0.5` for the 540×960 version. Generate WebVTT with `node video/write-captions.mjs video/tutorial-scenes.json tutorial.vtt`.
 
 Use [the Start Here post and moderator steps](START_HERE_DRAFT.md) after approval. The draft links to the latest-case feed and the permanent practice post.
+
+FFprobe measured both final exports at 64.000 seconds and 30 fps with H.264 video and 48 kHz stereo AAC. Landscape is 1920×1080 and portrait is 540×960. FFmpeg fully decoded both without errors. Representative frames from both layouts were checked.

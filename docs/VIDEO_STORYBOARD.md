@@ -28,3 +28,7 @@ ffmpeg -v error -xerror -i Faultline-Official-Hackathon-Demo.mp4 -f null -
 ```
 
 To remake the browser sources from the repository, build the game and run `FAULTLINE_TUTORIAL_CAPTURES=video/exports/final-captures npm run test:browser`. The test captures a WebM timeline. Encode it as an eight-second 30 fps MP4 with `fps=30,tpad=stop_mode=clone:stop_duration=8`, then place it at `public/footage/timeline.mp4` alongside the PNGs under `public/captures`. Copy the dark SVG mark and case artwork from the game’s public directory. Generate the original underscore with `bash render-bed.sh public/audio/noir-bed.wav`. To remake narration with Kokoro ONNX, run `python render-voice.py MODEL.onnx VOICES.bin demo-scenes.json public/audio` in an environment with `kokoro-onnx`, NumPy, and ONNX Runtime.
+
+## Final export verification
+
+The final MP4 measures 58.005 seconds at 1920×1080 and 30 fps, with H.264 video and 48 kHz stereo AAC audio. FFmpeg fully decoded it without errors. The mix measured −17.4 LUFS integrated and −4.3 dBFS true peak. Frame inspection checked the opening title and gameplay, the hosted confirmation captions, the practice timeline and score, and the closing URL. Automated audio checks passed. A human listening pass remains for the entrant.
