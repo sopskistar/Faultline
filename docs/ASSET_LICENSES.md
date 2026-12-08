@@ -6,6 +6,7 @@
 | Faultline app icon, SVG and 1024×1024 PNG | Original artwork derived from the Faultline mark. The files are in `brand/`. FFmpeg rasterized the PNG from the included SVG. |
 | Phase 0 UI verification captures | Original Faultline client rendered locally. Mock local player states are identified in [verification](VERIFICATION.md). |
 | Museum cover, WebP | Generated for Faultline using OpenAI ImageGen. The decorative art contains no case evidence. |
+| Lantern pier location, WebP | Original Faultline establishing art generated with OpenAI ImageGen for the public Lantern case. It shows no missing numbered lantern or case conclusion and is explicitly labeled as illustration in the game. |
 | 1200×630 Faultline social preview, JPEG | Original layout captured from the Remotion opening. Uses the project's mark, museum cover, and system fonts. |
 | Adapted Devvit starter files | Reddit BSD-3-Clause. [Required notice](DEVVIT_STARTER_LICENSE.md). |
 

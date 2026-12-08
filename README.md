@@ -6,7 +6,9 @@ Faultline is a daily detective game inside Reddit Interactive Posts. Five offici
 
 [Play the two-minute practice](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/) · [Find the latest daily case](https://www.reddit.com/r/faultline_game_dev/new/) · [Devvit listing](https://developers.reddit.com/apps/faultline-game)
 
-![Two evidence records compared side by side in the Living Dossier interface](verification/game/comparison-1440.png)
+![Two actual practice records compared on the interactive investigation board](verification/final-visual-local/contradiction-link-1440.png)
+
+The Lantern practice case now opens over original, non-evidentiary location art. On the board, five case positions show only records the player is authorized to read. A player can select two positions, pin records, mark suspicions, and draw a private contradiction link. The case reveal advances through the authored incident timeline. [See local gameplay captures](docs/SCREENSHOTS.md)
 
 ## Play a case
 

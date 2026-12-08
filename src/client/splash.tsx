@@ -19,7 +19,7 @@ export function Splash() {
   const deadline = view && !view.reveal && view.closesAt
     ? hours > 1 ? ` · Reveals in ${hours}h` : ' · Reveals within the hour'
     : '';
-  return <main className={view ? `case-cover theme-${view.brief.theme}` : 'dossier cover'}>
+  return <main className={view ? `case-cover theme-${view.brief.theme}${view.brief.title === 'The Lantern at Window Three' ? ' theme-lantern' : ''}` : 'dossier cover'}>
     <div className={view ? 'case-cover-copy' : 'cover-inner'}>
       <div className="wordmark">
         <img src={view ? '/brand/faultline-mark-dark.svg' : '/brand/faultline-mark.svg'} width="48" height="48" alt="" />

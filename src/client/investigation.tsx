@@ -7,10 +7,20 @@ import type { CaseView, Evidence, Verdict } from '../shared/case';
 type Send = (move: object) => Promise<boolean>;
 type Tab = 'Briefing' | 'Evidence' | 'My board' | 'Verdict' | 'Profile' | 'Archive';
 
+function ArtifactGlyph({ kind }: { kind: string }) {
+  const type = /log|sensor|access/i.test(kind) ? 'signal' : /photo|image/i.test(kind) ? 'image' : /receipt|card|schedule/i.test(kind) ? 'file' : 'statement';
+  return <svg className="artifact-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+    {type === 'signal' ? <><path d="M5 34h38M7 8v26M9 24h7l4-10 5 16 4-12 4 6h8"/><circle cx="25" cy="30" r="2"/></> :
+      type === 'image' ? <><rect x="5" y="7" width="38" height="34" rx="1"/><circle cx="32" cy="17" r="3"/><path d="m8 35 11-13 8 8 6-5 8 9"/></> :
+      type === 'file' ? <><path d="M10 4h20l8 8v32H10zM30 4v9h8M16 21h16M16 28h16M16 35h11"/></> :
+      <><path d="M9 5h30v38H9zM15 14h17M15 20h17M15 26h13M15 33h10"/><path d="m31 34 7 7"/></>}
+  </svg>;
+}
+
 function RecordSheet({ record }: { record: Evidence }) {
   return <article className="record-sheet" data-record-kind={record.kind}>
-    <p className="record-id">Record {record.id} / {record.kind}</p>
-    <h3>{record.title}</h3>
+    <div className="artifact-head"><ArtifactGlyph kind={record.kind}/><div><p className="record-id">Record {record.id} / {record.kind}</p>
+    <h3>{record.title}</h3></div></div>
     {record.asset && <img src={record.asset.path} alt={record.asset.alt} />}
     <ul className="record-lines">{record.lines.map((line) => <li key={line}>{line}</li>)}</ul>
     <details><summary>Transcript</summary><p>{record.transcript}</p></details>
@@ -97,7 +107,22 @@ function PersonalBoard({ view, send, busy }: { view: CaseView; send: Send; busy:
   return <>
     <h2>My investigation board</h2>
     <p>Choose two records to check details side by side. Your pins, suspicions and links are private.</p>
-    <p>Pinned {view.board?.pins.join(', ') || 'None'} · Suspicious {view.board?.suspects.join(', ') || 'None'}</p>
+    <div className="artifact-wall" aria-label="Evidence positions">
+      {view.evidence.map((entry) => {
+        const record = entry.record;
+        const pinned = !!view.board?.pins.includes(entry.id);
+        const suspicious = !!view.board?.suspects.includes(entry.id);
+        return <button type="button" className="artifact-position" key={entry.id} disabled={!record}
+          data-pinned={pinned || undefined} data-suspect={suspicious || undefined} data-selected={entry.id === left ? 'first' : entry.id === right ? 'second' : undefined}
+          aria-pressed={entry.id === left || entry.id === right}
+          onClick={() => { if (entry.id === left) setLeft(''); else if (!left) setLeft(entry.id); else setRight(entry.id); }}>
+          <span className="artifact-position-top"><span>Record {entry.id}</span>{record && <ArtifactGlyph kind={record.kind}/>}</span>
+          <strong>{record?.title ?? 'Not discovered'}</strong>
+          <span>{record ? `${entry.source === 'private' ? 'Private' : entry.source === 'shared' ? 'Investigator share' : 'Archive release'}${pinned ? ' / Pinned' : ''}${suspicious ? ' / Suspicious' : ''}` : 'Awaiting discovery'}</span>
+        </button>;
+      })}
+    </div>
+    <p className="board-hint">Select a record on the board, then a second to compare. You can also use the menus below.</p>
     <div className="compare-select">
       {([{ name: 'First record', value: left, set: setLeft }, { name: 'Second record', value: right, set: setRight }]).map((field) =>
         <label key={field.name}>{field.name}<select value={field.value} onChange={(event) => field.set(event.target.value)}>
@@ -108,7 +133,7 @@ function PersonalBoard({ view, send, busy }: { view: CaseView; send: Send; busy:
       {first && <RecordSheet key={first.id} record={first} />}
       {second && second.id !== first?.id && <RecordSheet key={second.id} record={second} />}
       {linked && <svg className="contradiction-path" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 2v10h96V2" pathLength="1" vectorEffect="non-scaling-stroke" />
+        <path d="M2 2v10h96V2" vectorEffect="non-scaling-stroke" />
       </svg>}
     </div>
     {first && second && first.id !== second.id && !view.reveal && <button className="quiet" disabled={busy}
@@ -199,6 +224,13 @@ function Reveal({ reveal, inspect }: { reveal: NonNullable<CaseView['reveal']>; 
   return <section className="reveal">
     <h2>The reconstruction</h2>
     <p className="contradiction">The lie was in Record {reveal.lie}.</p><p>{reveal.claim}</p><p>{reveal.explanation}</p>
+    <ol className="reconstruction-track" aria-label="Incident timeline">
+      {reveal.scenes.map((event, position) => <li key={`${event.at}-${position}`} data-current={position === index || undefined} data-complete={position < index || undefined}>
+        <button type="button" aria-current={position === index ? 'step' : undefined} onClick={() => { setPlaying(false); setIndex(position); }}>
+          <span>{event.at.replace('D0 ', '').replace('D1 ', '')}</span><strong>{event.title}</strong>
+        </button>
+      </li>)}
+    </ol>
     {scene && <article className="timeline-scene" key={scene.at} aria-live={playing ? 'off' : 'polite'}>
       <p className="record-id">{scene.at.replace('D0 ', 'Day 1, ').replace('D1 ', 'Day 2, ')} · {index + 1} of {reveal.scenes.length}</p>
       <h3>{scene.title}</h3><p>{scene.text}</p>{!!scene.refs.length && <div className="scene-evidence" aria-label="Supporting records">
@@ -263,7 +295,7 @@ export function Investigation({ view, send, join, busy, now, error }: {
   const privateRecord = view.evidence.some((entry) => entry.id === view.assignment && entry.source === 'private');
   const stage = view.reveal || view.locked ? 3 : !assigned ? 0 : visibleCount < 3 ? 1 : 2;
   return <main className="investigation">
-    <header className={`case-header theme-${view.brief.theme}`}>
+    <header className={`case-header theme-${view.brief.theme}${view.brief.title === 'The Lantern at Window Three' ? ' theme-lantern' : ''}`}>
       <div className="case-mast"><div className="brand-line"><img src="/brand/faultline-mark-dark.svg" width="28" height="28" alt="" /><span>Faultline</span></div><PlayGuide kind={view.kind} /></div>
       <p className="record-id">{view.kind === 'daily' ? `Daily case ${String(view.number).padStart(2, '0')}` : view.kind === 'practice' ? 'Practice case' : 'Collaboration test'}</p>
       <h1>{view.brief.title}</h1>
@@ -297,6 +329,7 @@ export function Investigation({ view, send, join, busy, now, error }: {
         <p>New cases open at midnight UTC. Next daily reset in {timeLeft(86_400_000 - now % 86_400_000)}.</p>
         <button className="quiet" onClick={() => open('Archive')}>Browse the case archive</button>
       </aside>}</> : tab === 'Briefing' ? <div className="brief-sheet">
+        {view.brief.title === 'The Lantern at Window Three' && <figure className="incident-figure"><img src="/case-art/lantern-pier.webp" alt="Atmospheric illustration of the fictional festival pier before opening"/><figcaption>Location illustration / not an evidence record</figcaption></figure>}
         <h2>Incident briefing</h2><p className="lede">{view.brief.intro}</p>
         <p className="brief-identity">Five official records. Exactly one contains a lie.</p>
         {!assigned && !view.reveal && <>

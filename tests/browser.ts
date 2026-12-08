@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, rename } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { chromium } from 'playwright';
 import type { CaseInstance } from '../src/server/cases/engine.ts';
@@ -45,7 +45,9 @@ const position = { definition, instance, postId: 't3_local' };
 const ids = definition.evidence.map((record) => record.id);
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 },
+    ...(process.env.FAULTLINE_WALKTHROUGH ? { recordVideo: { dir: folder, size: { width: 1440, height: 1000 } } } : {}) });
+  const page = await context.newPage();
   async function capture(name: string) {
     const old = page.viewportSize();
     await page.setViewportSize({ width: 390, height: 844 });
@@ -165,6 +167,10 @@ try {
   await page.getByRole('button', { name: 'Unpin' }).waitFor();
   await page.getByRole('button', { name: 'My board' }).click();
   await capture('personal-board');
+  await page.locator('.artifact-position').filter({ hasText: 'Indoor display receipt' }).click();
+  assert.equal(await page.getByLabel('Second record').inputValue(), 'E');
+  await page.locator('.artifact-position').filter({ hasText: 'Window three sensor strip' }).click();
+  assert.equal(await page.getByLabel('First record').inputValue(), '');
   await page.getByLabel('First record').selectOption('B');
   await page.getByLabel('Second record').selectOption('E');
   await page.getByRole('button', { name: 'Link as possible contradiction' }).click();
@@ -336,6 +342,12 @@ try {
     await second.close();
   }
   assert.deepEqual(errors, []);
+  if (process.env.FAULTLINE_WALKTHROUGH) {
+    await page.close();
+    await context.close();
+    const recorded = await page.video()?.path();
+    if (recorded) await rename(recorded, `${folder}/Faultline-local-gameplay-walkthrough.webm`);
+  }
   console.log('Browser checks passed at nine widths. Practice share, archive access, pin, comparison, link, persistent draft, verdict and reconstruction passed using local service fixtures.');
 } finally {
   await browser.close();

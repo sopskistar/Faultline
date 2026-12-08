@@ -1,5 +1,10 @@
 # Phase 6 screenshots
 
+## Final visual pass, local Chromium
+
+The new captures in [`verification/final-visual-local/`](../verification/final-visual-local/) show the actual built practice UI, driven by local service fixtures. They include launch, incident briefing, private evidence, five-position board, two-record comparison with a player-created contradiction, verdict review, reconstruction, score, and 390-pixel phone views. The 79-second browser walkthrough is exported with the submission package as `Faultline-local-gameplay-walkthrough.webm`. These captures do not prove the Reddit-hosted shell or a signed-in player's final score.
+
+
 Playwright captures are in `/home/sopski/projects/one-lie/verification/phase6-local/`. The local fixture uses public practice records and a controlled daily clock. It does not use an active private solution.
 
 | State | Desktop file | Mobile file |

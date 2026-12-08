@@ -369,24 +369,24 @@ button.case-help:focus-visible { outline-color: var(--inverse-focus); }
 .trail-count, .trail-action p { margin: 0.45rem 0; font-size: 0.9rem; }
 .trail-action button { font-size: 0.92rem; }
 .first-steps { display: grid; gap: 0.4rem; font-weight: 450; }
-.desk-note { border-inline-start: 3px solid var(--brass); padding-inline-start: 0.7rem; }
+.desk-note { background: var(--paper-light); padding: 0.55rem 0.7rem; }
 .record-tab[data-source="private"] { border-block-start: 3px solid var(--ink); }
 .record-tab[data-source="shared"] { border-block-start: 3px solid var(--confirmed); }
 .record-tab[data-source="archive"] { border-block-start: 3px double var(--brass); }
 .record-sheet { animation: scene-in 220ms ease-out both; }
 .case-header :is(.record-id, h1), .brief-sheet, .review-panel, .profile-rank { animation: scene-in 200ms ease-out both; }
 .record-tab:is([data-source="shared"], [data-source="archive"]) span, .pin-action[aria-pressed='true'] { animation: scene-in 220ms ease-out both; }
-.review-panel[data-sealed], .score-receipt { border-inline-start: 3px solid var(--confirmed); }
-.score-receipt { background: var(--paper-light); padding: 0.8rem 1.2rem; margin-block: 1rem; }
+.review-panel[data-sealed] h2 { color: var(--confirmed); }
+.score-receipt { background: var(--paper-light); border: 1px solid var(--border); padding: 0.8rem 1.2rem; margin-block: 1rem; }
 .score-receipt strong { color: var(--confirmed); font: 650 clamp(1.6rem, 6vw, 3rem) var(--record-mono); }
 .score-detail { font-variant-numeric: tabular-nums; }
 .record-sheet[data-record-kind="Statement"] .record-lines { font-family: var(--display); font-size: 1.1rem; }
 .record-sheet[data-record-kind="Receipt"] .record-lines { border-block: 2px dotted var(--border); }
 .record-sheet[data-record-kind="Photograph"] img { background: var(--night); border: 0.25rem solid var(--night); box-sizing: border-box; }
 .comparison[data-linked] { margin-block-end: 0.65rem; }
-.contradiction-path { grid-column: 1 / -1; color: var(--focus); inline-size: 100%; block-size: 1.2rem; }
-.contradiction-path path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1; animation: draw-connection 300ms ease-out both; }
-@keyframes draw-connection { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.contradiction-path { grid-column: 1 / -1; color: var(--focus); inline-size: 100%; block-size: 1.2rem; animation: draw-connection 350ms ease-out both; }
+.contradiction-path path { fill: none; stroke: currentColor; stroke-width: 2; }
+@keyframes draw-connection { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .screen-reader-text { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .verdict-receipt { border-block: 1px dashed var(--border); padding-block: 0.7rem; }
 .verdict-receipt dt { font-weight: 700; }
@@ -408,11 +408,81 @@ button.case-help:focus-visible { outline-color: var(--inverse-focus); }
 @media (prefers-reduced-motion: reduce) {
   .case-header :is(.record-id, h1), .record-sheet, .brief-sheet, .review-panel, .profile-rank,
   .record-tab:is([data-source="shared"], [data-source="archive"]) span,
-  .pin-action[aria-pressed='true'], .contradiction-path path { animation: none; }
+  .pin-action[aria-pressed='true'], .contradiction-path { animation: none; }
 }
 .guide-inner h2:focus { outline: none; }
 @media (max-width: 40rem) {
   .guide-inner li { padding-block: 0.25rem; }
   .guide-inner ol { margin-block: 0.55rem; }
   .case-body > .archive-note:first-child { margin-block-start: 0; }
+}
+
+/* The Lantern location art is public atmosphere; no evidence or answer appears in it. */
+.theme-lantern {
+  background-image: linear-gradient(90deg, var(--night) 8%, var(--dossier-backdrop) 72%, var(--cover-vignette)), url('/case-art/lantern-pier.webp');
+  background-size: cover;
+  background-position: center 52%;
+  min-block-size: 16rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.theme-lantern .case-mast { margin-block-end: auto; }
+.incident-figure { margin: 0 0 1.3rem; background: var(--night); color: var(--paper); }
+.incident-figure img { display: block; inline-size: 100%; max-block-size: 20rem; object-fit: cover; object-position: center 52%; }
+.incident-figure figcaption { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
+.section-nav { background: var(--night); border-block: 1px solid var(--brass); gap: 0.1rem 1.05rem; }
+.section-nav button.quiet { border: 0; border-block-end: 2px solid transparent; border-radius: 0; background: transparent; color: var(--paper); padding-inline: 0.25rem; font-size: 0.88rem; }
+.section-nav button.quiet[aria-current] { border-color: var(--gold); color: var(--gold); }
+.section-nav button.quiet:disabled { opacity: 0.48; }
+.section-nav button.quiet:focus-visible { outline-color: var(--inverse-focus); }
+.artifact-head { display: flex; align-items: start; gap: 1.15rem; border-block-end: 1px solid var(--border); }
+.artifact-head .record-id { margin-block: 0 0 0.2rem; }
+.artifact-head h3 { margin-block: 0 0 0.7rem; }
+.artifact-glyph { inline-size: 2.7rem; block-size: 2.7rem; flex: none; color: var(--brass); }
+.record-sheet[data-record-kind="Photograph"] { background: var(--night); color: var(--paper-light); }
+.record-sheet[data-record-kind="Photograph"] :is(p, .record-id) { color: var(--paper); }
+.record-sheet[data-record-kind="Photograph"] .artifact-head { border-color: var(--brass); }
+.record-sheet[data-record-kind="Photograph"] .artifact-glyph { color: var(--gold); }
+.record-sheet[data-record-kind="Photograph"] .record-lines li { border-color: var(--brass); }
+.record-sheet[data-record-kind="Receipt"] { background-image: none; background-color: var(--paper-light); box-shadow: 0 8px 24px var(--shadow); }
+.record-sheet[data-record-kind="Electronic log"] { background-image: linear-gradient(var(--paper-grain) 1px, transparent 1px); background-size: 100% 1.7rem; }
+.record-sheet[data-record-kind="Statement"] { background-image: none; }
+.artifact-wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.8rem; padding: 1rem; background: var(--night); }
+.artifact-position { min-inline-size: 0; min-block-size: 9.5rem; display: flex; flex-direction: column; align-items: stretch; gap: 0.7rem; text-align: start; padding: 0.75rem; color: var(--ink); background: var(--paper-light); border: 1px solid var(--paper-muted); border-radius: 0; box-shadow: 0 8px 18px var(--shadow); transform: rotate(-0.7deg); transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+.artifact-position:nth-child(even) { transform: rotate(0.9deg); }
+.artifact-position:is(:hover, :focus-visible, [data-selected]) { transform: translateY(-0.3rem) rotate(0); box-shadow: 0 12px 22px var(--shadow); }
+.artifact-position:disabled { background: var(--paper-muted); color: var(--secondary); opacity: 0.8; transform: none; }
+.artifact-position[data-pinned] { box-shadow: inset 0 3px var(--confirmed), 0 8px 18px var(--shadow); }
+.artifact-position[data-suspect] { box-shadow: inset 0 3px var(--focus), 0 8px 18px var(--shadow); }
+.artifact-position[data-selected] { outline: 2px solid var(--brass); outline-offset: 2px; }
+.artifact-position-top { display: flex; align-items: start; justify-content: space-between; gap: 0.3rem; font: 650 0.8rem var(--record-mono); }
+.artifact-position .artifact-glyph { inline-size: 1.8rem; block-size: 1.8rem; }
+.artifact-position strong { font: 400 1.12rem/1.15 var(--display); overflow-wrap: break-word; }
+.artifact-position > span:last-child { margin-block-start: auto; font-size: 0.72rem; }
+.board-hint { font-size: 0.84rem; }
+.reconstruction-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0.4rem; padding: 0; list-style: none; }
+.reconstruction-track li { margin: 0; }
+.reconstruction-track button { inline-size: 100%; block-size: 100%; min-block-size: 5rem; display: grid; align-content: start; gap: 0.35rem; text-align: start; background: var(--paper-light); color: var(--ink); border: 1px solid var(--border); border-radius: 0; font-weight: 400; }
+.reconstruction-track button span { color: var(--brass); font: 650 0.8rem var(--record-mono); }
+.reconstruction-track button strong { font: 400 0.98rem/1.2 var(--display); }
+.reconstruction-track li[data-current] button { background: var(--night); color: var(--paper-light); border-color: var(--night); transform: translateY(-0.2rem); }
+.reconstruction-track li[data-current] button span { color: var(--gold); }
+.reconstruction-track li[data-complete] button { border-block-end: 3px solid var(--confirmed); }
+.timeline-scene { min-block-size: 11rem; background: var(--night); color: var(--paper-light); border: 0; padding: clamp(1rem, 3vw, 2rem); animation: scene-in 380ms cubic-bezier(.2,.8,.2,1) both; }
+.timeline-scene p { color: var(--paper); }
+.timeline-scene .record-id { color: var(--gold); }
+.timeline-scene button.quiet { color: var(--paper-light); border-color: var(--brass); }
+.score-receipt { border: 0; border-block-start: 3px solid var(--confirmed); box-shadow: 0 8px 24px var(--shadow); }
+@media (max-width: 40rem) {
+  .theme-lantern { min-block-size: 13rem; }
+  .artifact-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.65rem; }
+  .artifact-position { min-block-size: 8.7rem; }
+  .reconstruction-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-nav { gap: 0 0.65rem; }
+  .section-nav button.quiet { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artifact-position, .artifact-position:nth-child(even), .artifact-position:is(:hover, :focus-visible, [data-selected]) { transform: none; transition: none; }
+  .timeline-scene { animation: none; }
 }
