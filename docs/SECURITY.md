@@ -53,3 +53,5 @@ The complete December 5 audit counted 30 package entries (1 high, 27 moderate, 2
 - npm audit reports inherited package entries separately. Production-only reachability must be established from the actual bundle and call paths, independently of npm’s transitive counts. The client scan compares content against the private pack and verifies that private material exists only in the server build. The app accepts case actions through validated JSON, derives identity and post scope from Devvit, and reads no player-provided paths.
 
 After the scoped `tmp` change the registry audit reported 27 full-tree and 21 production-tree package entries, all moderate and all attributable to the single direct `glob` advisory. The two `tmp` advisories dropped out. The 0.1.5 deployment preceded the local CLI-only override. Its runtime is unaffected by that dependency.
+
+The visual amendment uses CSS, SVG, browser timing, and the existing authorized case snapshot. It introduces no runtime packages or content-bearing client assets.

@@ -31,3 +31,5 @@
 - Keep the assigned record private in an unfinished practice session even after the scheduled archive has filled in the other records. This restores practice sharing for returning players using their existing assignment. Daily and rehearsal release timing is stored and enforced independently.
 - Keep the verdict review control in the focus order and explain every missing requirement before submission. Reveal personalized comparisons only after the server authorizes the reconstruction.
 - Produce a 58-second official demo for Devpost. Use the actual game under Chromium with clearly labeled local fixtures where authenticated hosted footage is unavailable.
+
+- Refine the existing dossier using short, non-blocking document motion, a saved-state contradiction path, and score animation over server-confirmed numbers. Keep the previous release available until the new browser checks pass.

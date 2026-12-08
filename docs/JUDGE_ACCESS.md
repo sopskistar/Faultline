@@ -4,7 +4,7 @@
 - Development subreddit: https://www.reddit.com/r/faultline_game_dev/
 - December 8 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yfilzm/
 - Find the latest numbered daily: https://www.reddit.com/r/faultline_game_dev/new/
-- Current collaboration test, The Lantern at Window Three: https://www.reddit.com/r/faultline_game_dev/comments/1yd31p6/
+- Verified collaboration test, The Lantern at Window Three: https://www.reddit.com/r/faultline_game_dev/comments/1yftjre/faultline_collaboration_test_the_lantern_at/
 - December 4 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yc9gra/
 - December 3 historical case: https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/
 - Hosted practice: https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/

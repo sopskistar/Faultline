@@ -50,6 +50,6 @@ Playwright runs the actual built UI with local service fixtures. For Reddit inte
 
 ## Current limits
 
-Sign-in is required to receive evidence and save play. Reddit controls the dimensions of its post and expanded shells. The first rollout has a finite authored calendar. Ranks are displayed in the game. Hosted collaboration evidence and fixture-based tests are identified separately in the verification log.
+Sign-in is required to receive evidence and save play. Reddit controls the dimensions of its post and expanded shells. The first rollout has a finite authored calendar. Ranks are displayed in the game. In a fresh hosted test, two Reddit accounts retained different private records across refresh and shared evidence both ways. The submission footage shows the local UI and reports the hosted result separately. [Hosted collaboration post](https://www.reddit.com/r/faultline_game_dev/comments/1yftjre/faultline_collaboration_test_the_lantern_at/) · [Verification](docs/VERIFICATION.md)
 
 Original code is MIT. Adapted starter code retains Reddit's BSD-3-Clause notice. AI assistance supported implementation, editing, and narration. Test identities used in local recordings are labeled. [Starter notice](docs/DEVVIT_STARTER_LICENSE.md) · [Asset credits](docs/ASSET_LICENSES.md)

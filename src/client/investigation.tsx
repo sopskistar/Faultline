@@ -1,7 +1,7 @@
 import { navigateTo, showLoginPrompt } from '@devvit/web/client';
 import { useEffect, useRef, useState } from 'react';
 import { PlayGuide, practicePost } from './play-guide';
-import { CaseExtras } from './case-extras';
+import { AnimatedNumber, CaseExtras } from './case-extras';
 import type { CaseView, Evidence, Verdict } from '../shared/case';
 
 type Send = (move: object) => Promise<boolean>;
@@ -59,13 +59,13 @@ function EvidenceBoard({ view, send, busy, initialRecord }: { view: CaseView; se
       {view.evidence.map((entry) => <button className="record-tab" type="button" key={entry.id} data-source={entry.source}
         disabled={!entry.record} aria-pressed={entry.id === item?.id}
         onClick={() => { setSelected(entry.id); setSharePreview(false); setCopyState(''); }}>
-        <strong>{entry.id}</strong><span>{sourceLabel(entry, view)}</span>
+        <strong>{entry.id}</strong><span key={entry.source}>{sourceLabel(entry, view)}</span>
       </button>)}
     </div>
     {record && item ? <>
       <RecordSheet key={record.id} record={record} />
       {board && !view.reveal && <div className="actions">
-        <button className="quiet" disabled={busy} aria-pressed={pin} onClick={() => void send({ kind: 'pin', id: record.id, enabled: !pin })}>{pin ? 'Unpin' : 'Pin to my board'}</button>
+        <button className="quiet pin-action" disabled={busy} aria-pressed={pin} onClick={() => void send({ kind: 'pin', id: record.id, enabled: !pin })}>{pin ? 'Unpin' : 'Pin to my board'}</button>
         <button className="quiet" disabled={busy} aria-pressed={suspect} onClick={() => void send({ kind: 'suspect', id: record.id, enabled: !suspect })}>{suspect ? 'Clear suspicion' : 'Mark suspicious'}</button>
         {item.source === 'private' && record.id === view.assignment &&
           <button disabled={busy} onClick={() => setSharePreview(true)}>Share evidence</button>}
@@ -104,7 +104,13 @@ function PersonalBoard({ view, send, busy }: { view: CaseView; send: Send; busy:
           <option value="">Choose a record</option>{records.map((record) => <option key={record.id} value={record.id}>{record.id} · {record.title}</option>)}
         </select></label>)}
     </div>
-    <div className="comparison" data-linked={linked || undefined}>{first && <RecordSheet record={first} />}{second && second.id !== first?.id && <RecordSheet record={second} />}</div>
+    <div className="comparison" data-linked={linked || undefined}>
+      {first && <RecordSheet key={first.id} record={first} />}
+      {second && second.id !== first?.id && <RecordSheet key={second.id} record={second} />}
+      {linked && <svg className="contradiction-path" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 2v10h96V2" pathLength="1" vectorEffect="non-scaling-stroke" />
+      </svg>}
+    </div>
     {first && second && first.id !== second.id && !view.reveal && <button className="quiet" disabled={busy}
       onClick={() => void send({ kind: 'link', refs: [first.id, second.id], enabled: !linked })}>
       {linked ? 'Remove contradiction link' : 'Link as possible contradiction'}
@@ -132,7 +138,7 @@ function VerdictForm({ view, send, busy, now, inspect, showReconstruction }: { v
   useEffect(() => {
     if (review) reviewTitle.current?.focus();
   }, [review]);
-  if (view.locked || view.reveal) return <section className="review-panel"><h2>{view.locked ? 'Verdict on file' : 'Verdict window closed'}</h2>
+  if (view.locked || view.reveal) return <section className="review-panel" data-sealed={view.locked || undefined}><h2>{view.locked ? 'Verdict on file' : 'Verdict window closed'}</h2>
     <p>{!view.locked ? 'The reconstruction is open. You can see how the evidence fits together.' :
       view.reveal ? 'Your verdict is locked. The reconstruction is open.' : `Your verdict is locked. Reveal in ${timeLeft(view.closesAt - now)}.`}</p>
     <div className="actions">{view.reveal && <button onClick={showReconstruction}>Watch the reconstruction</button>}
@@ -206,11 +212,12 @@ function Reveal({ reveal, inspect }: { reveal: NonNullable<CaseView['reveal']>; 
         if (index >= reveal.scenes.length - 1) { setIndex(0); setPlaying(true); }
         else setPlaying(!playing);
       }}>{index >= reveal.scenes.length - 1 ? 'Replay' : playing ? 'Pause' : 'Play timeline'}</button>
+      {index < reveal.scenes.length - 1 && <button className="quiet" type="button" onClick={() => { setPlaying(false); setIndex(reveal.scenes.length - 1); }}>Last scene</button>}
     </div>
-    {reveal.score && <section aria-label="Your verdict score">
-      <h3>Your score</h3><p><strong>{reveal.score.total} / 100</strong></p>
-      <ul className="score-detail"><li>Lie {reveal.score.lie} / 40</li>
-        <li>Reconstruction {reveal.score.reconstruction} / 40</li><li>Support {reveal.score.support} / 20</li></ul>
+    {reveal.score && <section className="score-receipt" aria-label="Your verdict score">
+      <h3>Your score</h3><p><strong aria-label={`Score ${reveal.score.total} out of 100`}><AnimatedNumber value={reveal.score.total} /> / 100</strong></p>
+      <ul className="score-detail"><li>Lie <AnimatedNumber value={reveal.score.lie} /> / 40</li>
+        <li>Reconstruction <AnimatedNumber value={reveal.score.reconstruction} /> / 40</li><li>Support <AnimatedNumber value={reveal.score.support} /> / 20</li></ul>
       <details><summary>Compare with your verdict</summary>
         {reveal.answers?.map(({ question, selected, correct, matched }) => <p key={question}><strong>{question}</strong><br />
           {matched ? 'Correct' : 'Incorrect'} · Your answer: {selected}{!matched && <><br />Correct answer: {correct}</>}</p>)}
@@ -256,7 +263,7 @@ export function Investigation({ view, send, join, busy, now, error }: {
   const privateRecord = view.evidence.some((entry) => entry.id === view.assignment && entry.source === 'private');
   const stage = view.reveal || view.locked ? 3 : !assigned ? 0 : visibleCount < 3 ? 1 : 2;
   return <main className="investigation">
-    <header className="case-header">
+    <header className={`case-header theme-${view.brief.theme}`}>
       <div className="case-mast"><div className="brand-line"><img src="/brand/faultline-mark-dark.svg" width="28" height="28" alt="" /><span>Faultline</span></div><PlayGuide kind={view.kind} /></div>
       <p className="record-id">{view.kind === 'daily' ? `Daily case ${String(view.number).padStart(2, '0')}` : view.kind === 'practice' ? 'Practice case' : 'Collaboration test'}</p>
       <h1>{view.brief.title}</h1>
@@ -289,7 +296,7 @@ export function Investigation({ view, send, join, busy, now, error }: {
       {view.reveal && showReveal ? <><Reveal reveal={view.reveal} inspect={(id) => open('Evidence', id)} />{view.kind === 'daily' && <aside className="archive-note">
         <p>New cases open at midnight UTC. Next daily reset in {timeLeft(86_400_000 - now % 86_400_000)}.</p>
         <button className="quiet" onClick={() => open('Archive')}>Browse the case archive</button>
-      </aside>}</> : tab === 'Briefing' ? <>
+      </aside>}</> : tab === 'Briefing' ? <div className="brief-sheet">
         <h2>Incident briefing</h2><p className="lede">{view.brief.intro}</p>
         <p className="brief-identity">Five official records. Exactly one contains a lie.</p>
         {!assigned && !view.reveal && <>
@@ -303,7 +310,7 @@ export function Investigation({ view, send, join, busy, now, error }: {
           <button className="quiet" onClick={() => navigateTo(view.discussion)}>Reddit discussion</button>
           {!view.reveal && <button className="quiet" onClick={() => navigateTo(practicePost)}>Try the 2-minute practice</button>}
         </div>}
-      </> : tab === 'Evidence' ? <EvidenceBoard key={focusedRecord} view={view} send={send} busy={busy} initialRecord={focusedRecord} /> :
+      </div> : tab === 'Evidence' ? <EvidenceBoard key={focusedRecord} view={view} send={send} busy={busy} initialRecord={focusedRecord} /> :
         tab === 'My board' ? <PersonalBoard view={view} send={send} busy={busy} /> : tab === 'Verdict' ? <VerdictForm view={view} send={send} busy={busy} now={now} inspect={() => open('Evidence')} showReconstruction={showReconstruction} /> : <CaseExtras key={tab} panel={tab} signedIn={view.signedIn} />}
     </section>
     </div>

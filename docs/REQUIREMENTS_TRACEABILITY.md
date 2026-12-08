@@ -92,3 +92,5 @@ Scope is the owner-local 31-section master brief and the December 4 Phase 6 cont
 | 23–24, 27–28 | Implemented | Same app, subreddit and Git history. Updated README, player guide, latest-case links and rules preflight. |
 | 25–26, 29 | Implemented locally | 58-second competition edit, source, captions, thumbnail, current gameplay captures, and public-safe submission copy. Public video link and Devpost submission require entrant action. |
 | 30–31 | Blocked by external participation and authorization | See the December 8 records. Signed-in end-to-end proof and final Devpost submission are separate from the completed build and assets. |
+
+Fresh hosted collaboration supersedes the open assignment-persistence and cross-account sharing checks above. The tester confirms distinct assignments survived refresh and both accounts saw each other’s share. Other signed-in checks remain independently tracked. [Verification](VERIFICATION.md)

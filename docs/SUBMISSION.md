@@ -22,7 +22,7 @@ An asynchronous game must work for a crowd and for one person arriving at a quie
 
 ## Accomplishments we’re proud of
 
-Two signed-in Reddit accounts received distinct private records on the same hosted collaboration post. One was an ordinary non-moderator. Reddit’s scheduled task opened the December 5 case at 00:00:03 UTC, and installation upgrades retained the active case mapping. The practice loop was exercised in Chromium through evidence sharing, comparison, lock, reconstruction and 100/100 scoring. Local and hosted evidence are recorded separately. [Verification](https://github.com/sopskistar/one-lie/blob/main/docs/VERIFICATION.md)
+Two signed-in Reddit accounts on separate devices kept different private records after refreshing the same hosted post. Both shared their record, and each could read the other’s share. An earlier hosted check established ordinary non-moderator access. Reddit’s scheduled task opened the December 5 case at 00:00:03 UTC, and installation upgrades retained the active case mapping. The practice loop was exercised in Chromium through evidence sharing, comparison, lock, reconstruction and 100/100 scoring. Local and hosted evidence are recorded separately. [Verification](https://github.com/sopskistar/one-lie/blob/main/docs/VERIFICATION.md)
 
 ## What we learned
 
@@ -46,7 +46,7 @@ Expand the authored mystery calendar and build out more original record illustra
 | December 8 daily | https://www.reddit.com/r/faultline_game_dev/comments/1yfilzm/ |
 | Latest daily navigation | https://www.reddit.com/r/faultline_game_dev/new/ |
 | Historical daily | https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/ |
-| Prior hosted collaboration evidence | https://www.reddit.com/r/faultline_game_dev/comments/1yd31p6/ |
+| Verified hosted collaboration | https://www.reddit.com/r/faultline_game_dev/comments/1yftjre/faultline_collaboration_test_the_lantern_at/ |
 | Public source repository | https://github.com/sopskistar/one-lie |
 | Optional public demo URL | Paste the public URL after uploading `Faultline-Official-Hackathon-Demo.mp4` to an allowed video host. |
 

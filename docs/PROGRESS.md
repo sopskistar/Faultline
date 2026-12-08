@@ -73,3 +73,7 @@
 Faultline 0.1.5 is installed in the original public judge venue. Fixed practice archive timing that hid the assigned record’s Share action, made provenance explicit, and surfaced the exact requirements for verdict review. Added personal reconstruction comparisons and closed-case verdict guidance. The same-day case mapping survived the upgrade. Local Chromium completes the practice loop. The final demo and tutorial use genuine local UI with labeled fixtures. See [December 8 verification](VERIFICATION.md), [requirements](REQUIREMENTS_TRACEABILITY.md), [submission copy](SUBMISSION.md), and [judge guide](JUDGE_GUIDE.md).
 
 Hosted end-to-end sign-off requires an ordinary signed-in account and a fresh two-person rehearsal. The existing hosted assignment and scheduler evidence remains valid. The competition package is staged for the entrant to supply the public video link and submit. Tutorial publication remains approval-gated.
+
+**Fresh collaboration acceptance.** Two Reddit accounts on separate devices retained different private records after refresh and shared in both directions on the new collaboration post. Captured and genuine hosted evidence retain separate labels. [Verification](VERIFICATION.md)
+
+**Final UI upgrade.** Devvit accepted 0.1.6 in place. The browser gates passed for nine widths. The final demo’s gameplay remains labeled local, with separate annotations for the genuine hosted assignment persistence and two-way sharing result. The official competition cut and separate tutorials have distinct deliverables.

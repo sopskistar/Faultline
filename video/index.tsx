@@ -47,7 +47,8 @@ function DemoScene({ shot, index }: { shot: typeof shots[number]; index: number 
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontWeight: 700 }}><Img src={staticFile('brand/faultline-mark-dark.svg')} width={40} height={40} /> FAULTLINE</div>
       <span>{shot.source}</span>
     </header>
-    <h1 style={{ margin: '25px 0 30px', font: `66px/1.08 ${serif}`, transform: `translateY(${shift}px)` }}>{shot.title}</h1>
+    <h1 style={{ margin: index === 0 ? '25px 0 8px' : '25px 0 30px', font: `66px/1.08 ${serif}`, transform: index === 0 ? undefined : `translateY(${shift}px)` }}>{shot.title}</h1>
+    {index === 0 && <p style={{ margin: '0 0 28px', fontSize: 36, color: brass }}>Different clues. One lie. Solve it together.</p>}
     {shot.shots.length ? <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1, gap: 42, minHeight: 0, overflow: 'hidden' }}>
       {shot.shots.map((file) => <div key={file} style={{ width: dual ? '48%' : '88%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', transform: `scale(${zoom})` }}>
         {file.endsWith('.mp4') ? <OffthreadVideo muted src={staticFile(`footage/${file}`)} style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 14 }} />
@@ -56,8 +57,11 @@ function DemoScene({ shot, index }: { shot: typeof shots[number]; index: number 
     </div> : <div style={{ flex: 1, display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 30 }}>
       <Img src={staticFile('brand/faultline-mark-dark.svg')} width={145} height={145} />
       <div style={{ font: `68px ${serif}` }}>Five fragments. One lie.</div>
-      <div style={{ color: brass, fontSize: 35 }}>reddit.com/r/faultline_game_dev</div>
+      <div style={{ color: brass, fontSize: 35 }}>reddit.com/r/faultline_game_dev/comments/1ybo9x1/</div>
     </div>}
+    {shot.confirmation && <p style={{ color: brass, fontSize: 26, margin: '24px 0 0', lineHeight: 1.25 }}>
+      {shot.confirmation}
+    </p>}
     <div style={{ position: 'absolute', bottom: 39, left: 104, right: 104, textAlign: 'center', fontSize: 38, lineHeight: 1.23, fontWeight: 600, borderTop: '1px solid #7d6b4e', paddingTop: 21 }}>
       {caption}
     </div>
@@ -67,6 +71,7 @@ function DemoScene({ shot, index }: { shot: typeof shots[number]; index: number 
 function Demo() {
   let start = 0;
   return <AbsoluteFill style={{ background: ink }}>
+    <Audio src={staticFile('audio/noir-bed.wav')} volume={0.35} />
     {shots.map((shot, index) => {
       const from = start;
       start += shot.seconds * fps;

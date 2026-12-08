@@ -35,3 +35,7 @@ Send the fresh post URL, evidence letters, counts, the time in UTC or your timez
 | First-player experience | On desktop and phone, capture the real inline Reddit shell, the **How to play** guide, the briefing and the evidence desk. Use the layout checklist in [screenshots](SCREENSHOTS.md) for the other requested views. |
 
 Place approved recordings and images in `verification/private/phase6-hosted/` or send them privately. Redact identity information before sharing any capture beyond the participants.
+
+## December 8 acceptance update
+
+The initial assignment, refresh persistence, two-way share and mutual visibility gates are complete on [the fresh hosted test](https://www.reddit.com/r/faultline_game_dev/comments/1yftjre/faultline_collaboration_test_the_lantern_at/). Use the remaining checklist in [release acceptance](RELEASE_ACCEPTANCE.md).

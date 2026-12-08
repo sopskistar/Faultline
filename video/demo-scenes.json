@@ -1,10 +1,80 @@
 [
-  {"seconds":6,"title":"A daily Reddit detective game","voice":"Faultline is a daily Reddit detective game. Players trade clues to uncover one lie.","shots":["launch"],"source":"Local game capture"},
-  {"seconds":7,"title":"Same case. Different clues.","voice":"Five official records tell one story. One is false. Here, two test investigators start with different private records.","shots":["private-a","private-b"],"source":"Local collaboration walkthrough · two test identities"},
-  {"seconds":8,"title":"Share what only you can see","voice":"Confirm a share and the other investigator can read it. Reddit comments give everyone a place to piece the story together.","shots":["share-confirm","receives-a"],"source":"Local collaboration walkthrough · two test identities"},
-  {"seconds":7,"title":"Put the records side by side","voice":"In solo practice, the archive supplies missing clues. Pin evidence, compare two records, and mark a possible contradiction.","shots":["compare"],"source":"Local solo practice · Archive Release"},
-  {"seconds":8,"title":"File an independent verdict","voice":"Each investigator decides for themselves. Choose the lie, explain what happened, and cite your evidence. Review the verdict and lock it.","shots":["verdict-requirements","review"],"source":"Local solo practice · verdict choices obscured"},
-  {"seconds":8,"title":"Watch the truth unfold","voice":"Practice opens the reconstruction immediately. Walk through the timeline, compare it with your verdict, and see exactly how you scored.","shots":["timeline.mp4","score"],"source":"Local solo practice · verdict and score"},
-  {"seconds":8,"title":"A new case at midnight UTC","voice":"Daily cases reveal at midnight UTC, when the next mystery opens. Revisit past cases in the archive and build an investigator streak.","shots":["history","progress"],"source":"Local archive and profile fixture"},
-  {"seconds":6,"title":"Play Faultline on Reddit","voice":"No one starts with the whole story. Open Faultline on Reddit and try the two minute practice.","shots":[],"source":"r/faultline_game_dev"}
+  {
+    "seconds": 6,
+    "title": "A daily multiplayer detective game on Reddit.",
+    "voice": "Solve mysteries together on Reddit. Every player gets different clues. One contains a lie.",
+    "shots": [
+      "launch",
+      "private-a"
+    ],
+    "source": "Actual game · local Lantern capture"
+  },
+  {
+    "seconds": 8,
+    "title": "Same case. Different clues.",
+    "voice": "This is Faultline. A daily detective game where the community must piece together the truth.",
+    "shots": [
+      "private-a",
+      "private-b"
+    ],
+    "source": "Local collaboration walkthrough · two test identities",
+    "confirmation": "Hosted test · two Reddit accounts kept different private records after refreshing."
+  },
+  {
+    "seconds": 7,
+    "title": "Share what only you can see",
+    "voice": "Five fragments. Share your private record and another investigator can read it. Compare theories in the Reddit comments.",
+    "shots": [
+      "share-confirm",
+      "receives-a"
+    ],
+    "source": "Local collaboration walkthrough · two test identities",
+    "confirmation": "Hosted test · both accounts shared and could read each other’s record. Confirmed by the tester."
+  },
+  {
+    "seconds": 7,
+    "title": "Put the records side by side",
+    "voice": "In solo practice, the archive supplies missing clues. Pin evidence, compare two records, and mark a possible contradiction.",
+    "shots": [
+      "compare"
+    ],
+    "source": "Local solo practice · Archive Release"
+  },
+  {
+    "seconds": 8,
+    "title": "File an independent verdict",
+    "voice": "Each investigator decides for themselves. Choose the lie, explain what happened, and cite your evidence. Review the verdict and lock it.",
+    "shots": [
+      "verdict-requirements",
+      "review"
+    ],
+    "source": "Local solo practice · verdict choices obscured"
+  },
+  {
+    "seconds": 8,
+    "title": "Watch the truth unfold",
+    "voice": "Practice opens the reconstruction immediately. Walk through the timeline, compare it with your verdict, and see exactly how you scored.",
+    "shots": [
+      "timeline.mp4",
+      "score"
+    ],
+    "source": "Local solo practice · verdict and score"
+  },
+  {
+    "seconds": 8,
+    "title": "A new case at midnight UTC",
+    "voice": "Daily cases reveal at midnight UTC, when the next mystery opens. Revisit past cases in the archive and build an investigator streak.",
+    "shots": [
+      "history",
+      "progress"
+    ],
+    "source": "Local archive and profile fixture"
+  },
+  {
+    "seconds": 6,
+    "title": "Play Faultline on Reddit",
+    "voice": "Everyone has a piece of the truth. Nobody has the whole story. Find the faultline.",
+    "shots": [],
+    "source": "r/faultline_game_dev"
+  }
 ]

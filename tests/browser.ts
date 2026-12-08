@@ -169,6 +169,7 @@ try {
   await page.getByLabel('Second record').selectOption('E');
   await page.getByRole('button', { name: 'Link as possible contradiction' }).click();
   await page.getByText('Record B and record E').waitFor();
+  assert.ok(await page.locator('.contradiction-path[aria-hidden="true"]').isVisible());
   await capture('contradiction-link');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.screenshot({ path: `${folder}/comparison-390.png`, fullPage: true });
@@ -200,7 +201,7 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('button', { name: 'Lock final verdict' }).click();
   await page.getByRole('heading', { name: 'The reconstruction' }).waitFor();
-  await page.getByText('100 / 100').waitFor();
+  await page.getByRole('region', { name: 'Your verdict score' }).locator('strong span[aria-hidden="true"]').filter({ hasText: /^100$/ }).waitFor();
   await tutorialShot('score', page.getByRole('region', { name: 'Your verdict score' }));
   await page.getByText('Compare with your verdict').click();
   await page.getByText('Correct · Your answer:', { exact: false }).waitFor();
@@ -229,6 +230,12 @@ try {
     await page.getByRole('button', { name: 'Next' }).click();
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Last scene' }).click();
+  await page.getByRole('heading', { name: 'The alleged gust never occurred' }).waitFor();
+  await page.getByRole('button', { name: 'Replay' }).click();
+  await page.getByRole('heading', { name: 'The festival authorizes the move' }).waitFor();
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await capture('reveal');
   await page.getByRole('button', { name: 'Record C', exact: true }).click();
