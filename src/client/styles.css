@@ -440,6 +440,12 @@ button.case-help:focus-visible { outline-color: var(--inverse-focus); }
 .artifact-head .record-id { margin-block: 0 0 0.2rem; }
 .artifact-head h3 { margin-block: 0 0 0.7rem; }
 .artifact-glyph { inline-size: 2.7rem; block-size: 2.7rem; flex: none; color: var(--brass); }
+.sensor-readout { margin: 1rem 0 1.25rem; padding: 0.8rem; background: var(--night); color: var(--paper-light); }
+.sensor-readout figcaption { margin-block-end: 0.7rem; font: 600 0.77rem var(--record-mono); }
+.sensor-scale { position: relative; block-size: 1.25rem; background: var(--secondary); }
+.sensor-actual { inline-size: 100%; block-size: 100%; background: var(--gold); transform-origin: left center; transition: transform 400ms ease-out; }
+.sensor-threshold { position: absolute; inset-block: -0.35rem; inset-inline-end: 0; border-inline-end: 2px solid var(--paper-light); }
+.sensor-values { display: flex; justify-content: space-between; gap: 0.5rem; margin-block-start: 0.45rem; font: 650 0.78rem var(--record-mono); }
 .record-sheet[data-record-kind="Photograph"] { background: var(--night); color: var(--paper-light); }
 .record-sheet[data-record-kind="Photograph"] :is(p, .record-id) { color: var(--paper); }
 .record-sheet[data-record-kind="Photograph"] .artifact-head { border-color: var(--brass); }
@@ -474,6 +480,12 @@ button.case-help:focus-visible { outline-color: var(--inverse-focus); }
 .timeline-scene .record-id { color: var(--gold); }
 .timeline-scene button.quiet { color: var(--paper-light); border-color: var(--brass); }
 .score-receipt { border: 0; border-block-start: 3px solid var(--confirmed); box-shadow: 0 8px 24px var(--shadow); }
+.theme-lantern { animation: case-unseal 520ms cubic-bezier(.2,.8,.2,1) both; }
+.incident-figure img { animation: image-expose 460ms ease-out both; }
+.record-sheet { animation: evidence-unfold 340ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes case-unseal { from { clip-path: inset(0 0 12% 0); } to { clip-path: inset(0); } }
+@keyframes image-expose { from { clip-path: inset(0 0 28% 0); } to { clip-path: inset(0); } }
+@keyframes evidence-unfold { from { opacity: .72; transform: translateY(-.45rem); clip-path: inset(0 0 18% 0); } to { opacity: 1; transform: translateY(0); clip-path: inset(0); } }
 @media (max-width: 40rem) {
   .theme-lantern { min-block-size: 13rem; }
   .artifact-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.65rem; }
@@ -484,5 +496,6 @@ button.case-help:focus-visible { outline-color: var(--inverse-focus); }
 }
 @media (prefers-reduced-motion: reduce) {
   .artifact-position, .artifact-position:nth-child(even), .artifact-position:is(:hover, :focus-visible, [data-selected]) { transform: none; transition: none; }
-  .timeline-scene { animation: none; }
+  .timeline-scene, .theme-lantern, .incident-figure img, .record-sheet { animation: none; }
+  .sensor-actual { transition: none; }
 }

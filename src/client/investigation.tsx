@@ -17,11 +17,24 @@ function ArtifactGlyph({ kind }: { kind: string }) {
   </svg>;
 }
 
+function SensorReadout({ record }: { record: Evidence }) {
+  const peak = record.lines.find((line) => /peak airspeed/i.test(line))?.match(/([\d.]+)\s*m\/s/i)?.[1];
+  const threshold = record.lines.find((line) => /removal threshold/i.test(line))?.match(/([\d.]+)\s*m\/s/i)?.[1];
+  if (!peak || !threshold || !(Number(threshold) > 0)) return null;
+  const ratio = Math.min(1, Number(peak) / Number(threshold));
+  return <figure className="sensor-readout" aria-label={`Recorded peak ${peak} meters per second; removal threshold ${threshold} meters per second`}>
+    <figcaption>Window three / measured airspeed</figcaption>
+    <div className="sensor-scale"><div className="sensor-actual" style={{ transform: `scaleX(${ratio})` }} /><span className="sensor-threshold" /></div>
+    <div className="sensor-values"><span>Peak {peak} m/s</span><span>Threshold {threshold} m/s</span></div>
+  </figure>;
+}
+
 function RecordSheet({ record }: { record: Evidence }) {
   return <article className="record-sheet" data-record-kind={record.kind}>
     <div className="artifact-head"><ArtifactGlyph kind={record.kind}/><div><p className="record-id">Record {record.id} / {record.kind}</p>
     <h3>{record.title}</h3></div></div>
     {record.asset && <img src={record.asset.path} alt={record.asset.alt} />}
+    <SensorReadout record={record}/>
     <ul className="record-lines">{record.lines.map((line) => <li key={line}>{line}</li>)}</ul>
     <details><summary>Transcript</summary><p>{record.transcript}</p></details>
   </article>;

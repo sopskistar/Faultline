@@ -45,15 +45,15 @@ const position = { definition, instance, postId: 't3_local' };
 const ids = definition.evidence.map((record) => record.id);
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 },
+  const context = await browser.newContext({ reducedMotion: process.env.FAULTLINE_WALKTHROUGH ? 'no-preference' : 'reduce', viewport: { width: 1440, height: 1000 },
     ...(process.env.FAULTLINE_WALKTHROUGH ? { recordVideo: { dir: folder, size: { width: 1440, height: 1000 } } } : {}) });
   const page = await context.newPage();
   async function capture(name: string) {
     const old = page.viewportSize();
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: `${folder}/${name}-390.png`, fullPage: true });
+    await page.screenshot({ path: `${folder}/${name}-390.png`, fullPage: true, animations: 'disabled' });
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.screenshot({ path: `${folder}/${name}-1440.png`, fullPage: true });
+    await page.screenshot({ path: `${folder}/${name}-1440.png`, fullPage: true, animations: 'disabled' });
     if (old) await page.setViewportSize(old);
   }
   async function tutorialShot(name: string, locator: ReturnType<typeof page.locator>) {
@@ -178,9 +178,9 @@ try {
   assert.ok(await page.locator('.contradiction-path[aria-hidden="true"]').isVisible());
   await capture('contradiction-link');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.screenshot({ path: `${folder}/comparison-390.png`, fullPage: true });
+  await page.screenshot({ path: `${folder}/comparison-390.png`, fullPage: true, animations: 'disabled' });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.screenshot({ path: `${folder}/comparison-1440.png`, fullPage: true });
+  await page.screenshot({ path: `${folder}/comparison-1440.png`, fullPage: true, animations: 'disabled' });
   await page.setViewportSize({ width: 1100, height: 800 });
   await tutorialShot('compare', page.locator('.comparison'));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -216,6 +216,7 @@ try {
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('heading', { name: 'Staff unclip L-9' }).waitFor();
   await tutorialShot('reconstruction', page.locator('.timeline-scene'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await page.locator('.timeline-scene').evaluate((scene) => getComputedStyle(scene).animationName), 'none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   for (const width of [1920, 1440, 1280, 768, 390]) {
