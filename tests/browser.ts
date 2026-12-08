@@ -56,7 +56,9 @@ try {
   }
   async function tutorialShot(name: string, locator: ReturnType<typeof page.locator>) {
     if (!tutorialFolder) return;
-    await locator.screenshot({ path: `${tutorialFolder}/${name}.png`, animations: 'disabled', style: name === 'review' ? '.verdict-receipt dd, .review-panel li { visibility: hidden; }' : undefined });
+    const redaction = name === 'review' ? '.verdict-receipt dd, .review-panel li { visibility: hidden; }'
+      : name === 'verdict-requirements' ? '.choice input { visibility: hidden; }' : undefined;
+    await locator.screenshot({ path: `${tutorialFolder}/${name}.png`, animations: 'disabled', style: redaction });
   }
   let rejectJoin = false;
   await page.route('**/api/archive', (route) => route.fulfill({ json: { cases: [
@@ -101,7 +103,7 @@ try {
     }, { textSelector, backgroundSelector });
   }
 
-  for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 320 });
     await page.goto(url + '/splash.html');
     await page.getByRole('heading', { name: definition.brief.title }).waitFor();
@@ -146,13 +148,16 @@ try {
   assert.ok(await contrast('.record-sheet li', '.record-sheet') >= 4.5);
   await capture('private-evidence');
   await tutorialShot('private-a', page.locator('.record-sheet'));
+  now += 80_000;
+  await page.reload();
+  await page.getByRole('button', { name: 'Evidence', exact: true }).click();
+  assert.equal(await page.getByRole('button', { name: /Archive release/ }).count(), 4);
   await page.getByRole('button', { name: 'Share evidence' }).click();
   await tutorialShot('share-confirm', page.locator('.review-panel'));
   await page.getByRole('button', { name: 'Confirm share' }).click();
-  await page.getByText('Practice share', { exact: true }).waitFor();
+  await page.getByText('Your practice share', { exact: true }).waitFor();
   await tutorialShot('shared', page.locator('.record-index'));
 
-  now += 80_000;
   await page.reload();
   await page.getByRole('button', { name: 'Evidence', exact: true }).click();
   await page.getByRole('button', { name: /B Archive release/ }).click();
@@ -177,6 +182,9 @@ try {
   await page.getByRole('radio', { name: /A · Caretaker/ }).check();
   await page.getByRole('radio', { name: /indoor exhibit/ }).check();
   await page.getByRole('checkbox', { name: /B · Window/ }).check();
+  await page.getByText('Select at least one more supporting record to review your verdict.').waitFor();
+  assert.ok(await page.getByRole('button', { name: 'Review verdict' }).isDisabled());
+  await tutorialShot('verdict-requirements', page.locator('.case-body'));
   await page.getByRole('checkbox', { name: /E · Indoor/ }).check();
   await Promise.all([
     page.waitForResponse((response) => response.url().endsWith('/api/case/move') && response.ok()),
@@ -193,10 +201,34 @@ try {
   await page.getByRole('button', { name: 'Lock final verdict' }).click();
   await page.getByRole('heading', { name: 'The reconstruction' }).waitFor();
   await page.getByText('100 / 100').waitFor();
+  await tutorialShot('score', page.getByRole('region', { name: 'Your verdict score' }));
+  await page.getByText('Compare with your verdict').click();
+  await page.getByText('Correct · Your answer:', { exact: false }).waitFor();
+  await page.getByText('Compare with your verdict').click();
   assert.ok(await contrast('.contradiction', 'html') >= 4.5);
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('heading', { name: 'Staff unclip L-9' }).waitFor();
+  await tutorialShot('reconstruction', page.locator('.timeline-scene'));
   assert.equal(await page.locator('.timeline-scene').evaluate((scene) => getComputedStyle(scene).animationName), 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const width of [1920, 1440, 1280, 768, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.getByRole('button', { name: 'Previous' }).click();
+    const samples = await page.locator('.timeline-scene').evaluate((scene) => {
+      const [animation] = scene.getAnimations();
+      if (!animation || !animation.effect) throw Error('Reconstruction animation was unavailable.');
+      animation.pause();
+      const duration = Number(animation.effect.getComputedTiming().duration);
+      return [0, duration / 2, duration - 1].map((at) => {
+        animation.currentTime = at;
+        return getComputedStyle(scene).opacity;
+      });
+    });
+    assert.ok(Number(samples[0]) < Number(samples[1]) && Number(samples[1]) < Number(samples[2]));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole('button', { name: 'Next' }).click();
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await capture('reveal');
   await page.getByRole('button', { name: 'Record C', exact: true }).click();
@@ -204,9 +236,32 @@ try {
   await page.getByRole('button', { name: 'Profile', exact: true }).click();
   await page.getByRole('heading', { name: 'Observer' }).waitFor();
   await capture('profile');
+  await tutorialShot('progress', page.locator('.case-body'));
   await page.getByRole('button', { name: 'Archive', exact: true }).click();
   await page.getByText('The Lantern at Window Three (fixture)', { exact: true }).waitFor();
   await capture('archive');
+  await tutorialShot('history', page.locator('.case-body'));
+  if (tutorialFolder) {
+    const recording = await browser.newContext({
+      viewport: { width: 880, height: 730 },
+      recordVideo: { dir: tutorialFolder, size: { width: 880, height: 730 } },
+    });
+    const clip = await recording.newPage();
+    await clip.route('**/api/case/state', async (route) => {
+      await route.fulfill({ json: { state: await getView(store, position, 'fixture-local', now) } });
+    });
+    await clip.goto(url + '/game.html');
+    const timeline = clip.getByRole('button', { name: 'Play timeline' });
+    await timeline.scrollIntoViewIfNeeded();
+    await timeline.click();
+    await clip.getByRole('heading', { name: 'Staff unclip L-9' }).waitFor();
+    await clip.getByRole('heading', { name: 'Your score' }).scrollIntoViewIfNeeded();
+    await clip.waitForTimeout(1300);
+    const video = clip.video();
+    await recording.close();
+    await video?.saveAs(`${tutorialFolder}/timeline.webm`);
+    await video?.delete();
+  }
 
   // Use the public practice text in a separate daily-mode fixture, with a genuine
   // second service record, to capture the pre-reveal waiting and shared states.
@@ -222,7 +277,7 @@ try {
   await applyMove(store, position, 'fixture-other', { kind: 'share' }, () => now);
   await page.reload();
   await page.getByRole('button', { name: 'Evidence', exact: true }).click();
-  await page.getByText('Community discovery', { exact: true }).waitFor();
+  await page.getByText('Shared by another investigator', { exact: true }).waitFor();
   await capture('community-board');
   now = position.instance.closesAt - 30_000;
   const verdict = { lie: 'A', answers: { event: 'display' }, support: ['B', 'E'] };
@@ -236,7 +291,7 @@ try {
   if (tutorialFolder) {
     await page.goto(url + '/splash.html');
     await page.getByRole('button', { name: 'Investigate' }).waitFor();
-    await tutorialShot('launch', page.locator('.case-cover-copy'));
+    await tutorialShot('launch', page.locator('.case-cover'));
 
     await page.goto(url + '/game.html');
     await page.getByRole('heading', { name: 'Incident briefing' }).waitFor();
@@ -262,17 +317,19 @@ try {
     await second.getByRole('button', { name: 'Begin investigation' }).click();
     await second.getByRole('heading', { name: 'Window three sensor strip' }).waitFor();
     assert.equal(await second.getByRole('button', { name: /A Undiscovered/ }).count(), 1);
+    await tutorialShot('private-a', page.locator('.record-sheet'));
     await tutorialShot('private-b', second.locator('.record-sheet'));
     await page.getByRole('button', { name: 'Share evidence' }).click();
+    await tutorialShot('share-confirm', page.locator('.review-panel'));
     await page.getByRole('button', { name: 'Confirm share' }).click();
     await second.reload();
     await second.getByRole('button', { name: 'Evidence', exact: true }).click();
-    await second.getByText('Community discovery', { exact: true }).waitFor();
+    await second.getByText('Shared by another investigator', { exact: true }).waitFor();
     await tutorialShot('receives-a', second.locator('.record-index'));
     await second.close();
   }
   assert.deepEqual(errors, []);
-  console.log('Browser checks passed at seven widths. Practice share, archive access, pin, comparison, link, persistent draft, verdict and reconstruction passed using local service fixtures.');
+  console.log('Browser checks passed at nine widths. Practice share, archive access, pin, comparison, link, persistent draft, verdict and reconstruction passed using local service fixtures.');
 } finally {
   await browser.close();
   server.close();

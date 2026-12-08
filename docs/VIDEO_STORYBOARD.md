@@ -1,19 +1,30 @@
-# Faultline demo storyboard
+# Official Faultline hackathon demo
 
-Target 57.5 seconds, 1920×1080, 30 fps, H.264 MP4. Use real Reddit footage. The authored opening and closing are title scenes. The shot list calls for actual actions on the hosted app.
+The 58-second competition cut starts with the playable UI and introduces the different private assignments before showing shares, the board, verdict, reconstruction, daily archive and progression. The visuals are genuine captures of the built game running against local services with the public Lantern mystery. The collaboration scenes use two test identities and are labeled in the video. The timeline is a Playwright recording of actual controls. The video uses no unreleased daily answers or hosted account details.
 
-| Time | Footage filename | Genuine action | Optional narration |
-|---|---|---|---|
-| 0–5s | Remotion opening | Title scene and fictional museum cover | “Most daily puzzles give everyone the same clues. Faultline gives everyone a different piece.” |
-| 5–12s | `case.mp4` | Open The Empty Frame in the real Reddit post and show the briefing | “The frame is empty. The alarm never sounded. One official record is wrong.” |
-| 12–24s | `assignments.mp4` | Match-cut or split-screen two consenting accounts on the same collaboration test with different assigned IDs and persistent reload | “These two investigators opened the same post. They received different evidence.” |
-| 24–36s | `collaboration.mp4` | Share a record, show the second account's updated board, compare two records, and open native comments | “They release clues, mark a contradiction, and use Reddit to compare theories.” |
-| 36–44s | `verdict.mp4` | Select and lock a structured verdict in practice mode | “Each player locks their own verdict and cites the records that support it.” |
-| 44–52s | `reveal.mp4` | Advance the clearly labeled Lantern practice reconstruction and show the earned score | “The reconstruction shows exactly where the records stopped agreeing.” |
-| 52–57.5s | Remotion closing | Faultline mark and tagline | “Everyone has a piece of the truth. Nobody has the whole story.” |
+| Time | On screen |
+|---|---|
+| 0–6s | Interactive Post launch UI and game premise |
+| 6–13s | Two test investigators’ distinct starting records |
+| 13–21s | Share confirmation and the recipient’s updated evidence desk |
+| 21–28s | Two-record comparison and Archive Release explanation |
+| 28–36s | Missing citation guidance and verdict review with choices obscured |
+| 36–44s | Captured practice timeline in motion and the actual 100/100 score |
+| 44–52s | Archive and investigator profile |
+| 52–58s | Faultline mark and the public subreddit |
 
-The caption source is `video/captions.vtt`. The edit source in `video/index.tsx` expects the five files under `public/footage/` in its Remotion workspace. Keep original clips and authorization details outside Git, with consenting participants. Prepare each clip to cover its full slot.
+The canonical narration and shot list are in [demo-scenes.json](../video/demo-scenes.json). A single Kokoro `am_michael` voice narrates the video. No music or account footage is included. The voice model originates from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0. UI captures and marks are original Faultline materials.
 
-Reuse the installed Creative Studio workspace through a temporary edit directory and its Remotion 4.0.541 dependencies. Copy the project mark and case-cover public assets into that temporary project's public directory. Run `remotion render index.tsx FaultlineDemo faultline-demo.mp4` from that edit workspace. Verify actual playback, duration and audio with FFprobe and inspect the scene boundaries before the owner uploads the final MP4. The opening and closing do not substitute for the real footage.
+## Rebuild
 
-The opening and closing title-only clips were rendered and decoded successfully at 1920×1080, 30 fps, H.264. Their measured durations are 5.0 and 5.5 seconds. The owner-local exports are in `video/exports/`, which Git ignores. The final demo is pending hosted actions captured from real Reddit participants.
+The submission folder’s `Demo Source` includes the exact public-safe visual and audio inputs. Install the dependencies from its `package.json`, or reuse the compatible installed Remotion 4.0.541 studio workspace. Use Node 24 and FFmpeg.
+
+```bash
+npm install
+npx remotion render index.tsx FaultlineDemo Faultline-Official-Hackathon-Demo.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p
+node write-captions.mjs demo-scenes.json Faultline-Official-Hackathon-Demo.vtt
+ffprobe -v error -show_format -show_streams Faultline-Official-Hackathon-Demo.mp4
+ffmpeg -v error -xerror -i Faultline-Official-Hackathon-Demo.mp4 -f null -
+```
+
+To remake the browser sources from the repository, build the game and run `FAULTLINE_TUTORIAL_CAPTURES=video/exports/final-captures npm run test:browser`. The test captures a WebM timeline. Encode it as an eight-second 30 fps MP4 with `fps=30,tpad=stop_mode=clone:stop_duration=8`, then place it at `public/footage/timeline.mp4` alongside the PNGs under `public/captures`. Copy the dark SVG mark and case artwork from the game’s public directory. To remake narration with Kokoro ONNX, run `python render-voice.py MODEL.onnx VOICES.bin demo-scenes.json public/audio` in an environment with `kokoro-onnx`, NumPy, and ONNX Runtime.

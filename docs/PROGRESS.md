@@ -67,3 +67,9 @@
 **Hosted and local results.** The December 5 rollover opened at 00:00:03 UTC. Devvit confirmed 0.1.4 on the same installation. The 00:27:35 UTC upgrade kept the same daily post and confirmed public venue status. Twenty automated tests and seven-width Chromium testing passed. [Verification](VERIFICATION.md) · [security](SECURITY.md)
 
 **Released source.** GitHub confirmed the onboarding and tutorial source push at `0ad89ba`. The deployed 0.1.4 program is the client code in this revision. The separate player tutorial passed landscape render verification. Its [handoff](PLAYER_TUTORIAL.md) includes a spoiler-safe review copy and subtitles.
+
+## December 8 release checkpoint
+
+Faultline 0.1.5 is installed in the original public judge venue. Fixed practice archive timing that hid the assigned record’s Share action, made provenance explicit, and surfaced the exact requirements for verdict review. Added personal reconstruction comparisons and closed-case verdict guidance. The same-day case mapping survived the upgrade. Local Chromium completes the practice loop. The final demo and tutorial use genuine local UI with labeled fixtures. See [December 8 verification](VERIFICATION.md), [requirements](REQUIREMENTS_TRACEABILITY.md), [submission copy](SUBMISSION.md), and [judge guide](JUDGE_GUIDE.md).
+
+Hosted end-to-end sign-off requires an ordinary signed-in account and a fresh two-person rehearsal. The existing hosted assignment and scheduler evidence remains valid. The competition package is staged for the entrant to supply the public video link and submit. Tutorial publication remains approval-gated.

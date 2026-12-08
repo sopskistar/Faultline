@@ -80,3 +80,15 @@ Scope is the owner-local 31-section master brief and the December 4 Phase 6 cont
 | Skippable briefing and replayable guidance (§17B) | `src/client/play-guide.tsx`, contextual rail in `investigation.tsx` | VERIFIED | Local Chromium opens, dismisses and reopens the guide by name and tests focus restoration. Independent hosted comprehension remains to be checked. |
 | Evidence source, comparison and verdict review (§17D–I) | Styled record sources, private-board guidance and review receipt | VERIFIED | Local private, shared, comparison, linked, verdict and waiting states are captured. Owner confirmed distinct initial A/B assignments on the same hosted post using two accounts. At least one account was an ordinary non-moderator. The remaining collaboration flow and signed-in 0.1.4 UI review are outstanding. |
 | Tutorial and Reddit onboarding | `video/tutorial.tsx`, `docs/START_HERE_DRAFT.md` | IMPLEMENTED | Separate player guide capture and draft. Moderator approval required for publishing. |
+
+## December 8 release verification delta
+
+| Master sections | Classification | Evidence or remaining dependency |
+|---|---|---|
+| 6–7, 10, 17B–J | Implemented and verified locally | Returning practice share, clear provenance, two-citation guidance, focusable review, immutable final lock, instant timeline and personal score. Ordinary-account acceptance still requires signed-in Reddit play. |
+| 8–9, 12–15 | Implemented and verified locally with hosted lifecycle evidence | Fifteen private mysteries and twenty-one case versions validated. Hosted December 5 rollover and December 8 active post verified. The in-place upgrade retained the December 8 post. Independent historical-score capture is outstanding. |
+| 11, 21–22 | Implemented but not fully verified | Hosted A/B assignment and ordinary-account access were previously verified. Signed-in bidirectional share, board isolation, native comments, device QA and independent locks await two real participants. Optional native flair and Journeys remain deferred. |
+| 16 | Implemented and verified locally with residual advisory | Client pack scan and transaction tests passed. Scoped CLI `tmp` override clears two direct advisories. One underlying `glob` advisory remains in the SDK dependency graph. |
+| 23–24, 27–28 | Implemented | Same app, subreddit and Git history. Updated README, player guide, latest-case links and rules preflight. |
+| 25–26, 29 | Implemented locally | 58-second competition edit, source, captions, thumbnail, current gameplay captures, and public-safe submission copy. Public video link and Devpost submission require entrant action. |
+| 30–31 | Blocked by external participation and authorization | See the December 8 records. Signed-in end-to-end proof and final Devpost submission are separate from the completed build and assets. |

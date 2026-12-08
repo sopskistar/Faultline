@@ -10,3 +10,5 @@
 | Adapted Devvit starter files | Reddit BSD-3-Clause. [Required notice](DEVVIT_STARTER_LICENSE.md). |
 
 The technical playtest uses system fonts. Reference sites informed composition and interactions. The playtest bundles no reference-site artwork or fonts.
+
+The December 8 demo and updated tutorial use original Faultline narration synthesized with Kokoro-82M (`am_michael`, Apache-2.0 model) and original Faultline gameplay and branding. The packaged WAVs are synthesized audio. The model weights are not redistributed. [Model card](https://huggingface.co/hexgrad/Kokoro-82M)

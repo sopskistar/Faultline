@@ -1,5 +1,6 @@
 import React from 'react';
-import { AbsoluteFill, Composition, Img, OffthreadVideo, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Composition, Img, OffthreadVideo, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame } from 'remotion';
+import shots from './demo-scenes.json';
 
 const paper = '#eee8db';
 const ink = '#171a1c';
@@ -29,24 +30,50 @@ function BrandTitle({ end = false }: { end?: boolean }) {
   </AbsoluteFill>;
 }
 
-const shots = [
-  { from: 5, until: 12, src: 'case.mp4', label: 'One shared mystery. Five official records.' },
-  { from: 12, until: 24, src: 'assignments.mp4', label: 'Two real investigators receive different records.' },
-  { from: 24, until: 36, src: 'collaboration.mp4', label: 'Share evidence. Compare records. Discuss on Reddit.' },
-  { from: 36, until: 44, src: 'verdict.mp4', label: 'Lock a verdict and cite the supporting evidence.' },
-  { from: 44, until: 52, src: 'reveal.mp4', label: 'Practice case reconstruction and score.' },
-];
+const fps = 30;
+const duration = shots.reduce((sum, shot) => sum + shot.seconds, 0) * fps;
+
+function DemoScene({ shot, index }: { shot: typeof shots[number]; index: number }) {
+  const frame = useCurrentFrame();
+  const shift = interpolate(frame, [0, 20], [12, 0], { extrapolateRight: 'clamp' });
+  const zoom = interpolate(frame, [0, shot.seconds * fps], [1, 1.035]);
+  const dual = shot.shots.length === 2;
+  const words = shot.voice.split(' ');
+  const split = Math.ceil(words.length / 2);
+  const caption = words.length < 18 ? shot.voice : (frame < shot.seconds * fps / 2 ? words.slice(0, split) : words.slice(split)).join(' ');
+  return <AbsoluteFill style={{ background: ink, color: paper, overflow: 'hidden', padding: '61px 94px 150px', fontFamily: sans }}>
+    <Audio src={staticFile(`audio/${index}.wav`)} />
+    <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 32, color: brass, fontSize: 25 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontWeight: 700 }}><Img src={staticFile('brand/faultline-mark-dark.svg')} width={40} height={40} /> FAULTLINE</div>
+      <span>{shot.source}</span>
+    </header>
+    <h1 style={{ margin: '25px 0 30px', font: `66px/1.08 ${serif}`, transform: `translateY(${shift}px)` }}>{shot.title}</h1>
+    {shot.shots.length ? <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1, gap: 42, minHeight: 0, overflow: 'hidden' }}>
+      {shot.shots.map((file) => <div key={file} style={{ width: dual ? '48%' : '88%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', transform: `scale(${zoom})` }}>
+        {file.endsWith('.mp4') ? <OffthreadVideo muted src={staticFile(`footage/${file}`)} style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 14 }} />
+          : <Img src={staticFile(`captures/${file}.png`)} style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 14 }} />}
+      </div>)}
+    </div> : <div style={{ flex: 1, display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 30 }}>
+      <Img src={staticFile('brand/faultline-mark-dark.svg')} width={145} height={145} />
+      <div style={{ font: `68px ${serif}` }}>Five fragments. One lie.</div>
+      <div style={{ color: brass, fontSize: 35 }}>reddit.com/r/faultline_game_dev</div>
+    </div>}
+    <div style={{ position: 'absolute', bottom: 39, left: 104, right: 104, textAlign: 'center', fontSize: 38, lineHeight: 1.23, fontWeight: 600, borderTop: '1px solid #7d6b4e', paddingTop: 21 }}>
+      {caption}
+    </div>
+  </AbsoluteFill>;
+}
 
 function Demo() {
+  let start = 0;
   return <AbsoluteFill style={{ background: ink }}>
-    <Sequence name="Opening" durationInFrames={150}><BrandTitle /></Sequence>
-    {shots.map((shot) => <Sequence key={shot.src} name={shot.src} from={shot.from * 30} durationInFrames={(shot.until - shot.from) * 30}>
-      <AbsoluteFill style={{ padding: '40px 92px 148px', background: ink }}>
-        <OffthreadVideo src={staticFile(`footage/${shot.src}`)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-        <div style={{ position: 'absolute', bottom: 48, left: 92, right: 92, textAlign: 'center', color: paper, font: `600 38px ${sans}` }}>{shot.label}</div>
-      </AbsoluteFill>
-    </Sequence>)}
-    <Sequence name="Closing" from={1560} durationInFrames={165}><BrandTitle end /></Sequence>
+    {shots.map((shot, index) => {
+      const from = start;
+      start += shot.seconds * fps;
+      return <Sequence key={shot.title} name={shot.title} from={from} durationInFrames={shot.seconds * fps}>
+        <DemoScene shot={shot} index={index} />
+      </Sequence>;
+    })}
   </AbsoluteFill>;
 }
 
@@ -54,7 +81,7 @@ function Root() {
   return <>
     <Composition id="FaultlineOpening" component={BrandTitle} durationInFrames={150} fps={30} width={1920} height={1080} />
     <Composition id="FaultlineClosing" component={BrandTitle} defaultProps={{ end: true }} durationInFrames={165} fps={30} width={1920} height={1080} />
-    <Composition id="FaultlineDemo" component={Demo} durationInFrames={1725} fps={30} width={1920} height={1080} />
+    <Composition id="FaultlineDemo" component={Demo} durationInFrames={duration} fps={30} width={1920} height={1080} />
   </>;
 }
 registerRoot(Root);

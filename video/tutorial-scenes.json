@@ -1,9 +1,68 @@
 [
-  {"seconds":7,"title":"Everyone has a piece of the truth.","caption":"Nobody has the whole story.","voice":"Everyone has a piece of the truth. Nobody has the whole story. Here is how to play Faultline.","shots":[]},
-  {"seconds":9,"title":"Open the case.","caption":"Investigate → Begin investigation","voice":"Open the daily Reddit post and tap Investigate. Read the briefing, then begin. Exactly one of the five records contains a lie.","shots":["launch","brief"]},
-  {"seconds":10,"title":"Start with a different clue.","caption":"Your first record stays private until you share it.","voice":"You start with one private record. Someone else can receive a different one. Read yours, then choose Share evidence and confirm.","shots":["private-a","private-b","share-confirm"]},
-  {"seconds":10,"title":"Check the evidence desk.","caption":"Player shares and Archive Releases are labeled separately.","voice":"Your record now appears on the community evidence desk. Watch for player shares. The archive opens missing records on a schedule, even if you are alone.","shots":["receives-a"]},
-  {"seconds":9,"title":"Compare two records.","caption":"My board → Pick two records","voice":"In My board, open two records side by side. Look for details that cannot both be true. Take your theory to the Reddit comments.","shots":["compare"]},
-  {"seconds":10,"title":"Review and lock.","caption":"Name the lie, explain what happened, and cite two or three records.","voice":"Choose the lie, explain what happened, and cite supporting records. Tap Review verdict. Check your choices before you lock. Locked verdicts are final.","shots":["review","waiting"]},
-  {"seconds":9,"title":"Come back for the truth.","caption":"Practice reveals immediately. Daily cases reveal at the posted time.","voice":"Return at the posted time for the reconstruction. Want to try the full loop now? Open the practice case and reveal the result as soon as you lock.","shots":[]}
+  {
+    "seconds": 7,
+    "title": "Everyone has a piece of the truth.",
+    "caption": "Nobody has the whole story.",
+    "voice": "Everyone has a piece of the truth. Nobody has the whole story. Here is how to play Faultline.",
+    "shots": []
+  },
+  {
+    "seconds": 9,
+    "title": "Open the case.",
+    "caption": "Investigate → Begin investigation",
+    "voice": "Open the daily Reddit post and tap Investigate. Read the briefing, then begin. Exactly one of the five records contains a lie.",
+    "shots": [
+      "launch",
+      "brief"
+    ]
+  },
+  {
+    "seconds": 10,
+    "title": "Start with a different clue.",
+    "caption": "Your first record stays private until you share it.",
+    "voice": "You start with one private record. Someone else can receive a different one. Read yours, then choose Share evidence and confirm.",
+    "shots": [
+      "private-a",
+      "private-b",
+      "share-confirm"
+    ]
+  },
+  {
+    "seconds": 10,
+    "title": "Check the evidence desk.",
+    "caption": "Player shares and Archive Releases are labeled separately.",
+    "voice": "Look for shares in Evidence. The archive releases any missing records on a schedule. In solo practice the archive supplies the other records.",
+    "shots": [
+      "receives-a"
+    ]
+  },
+  {
+    "seconds": 9,
+    "title": "Compare two records.",
+    "caption": "My board → Pick two records",
+    "voice": "In My board, open two records side by side. Look for details that cannot both be true. Take your theory to the Reddit comments.",
+    "shots": [
+      "compare"
+    ]
+  },
+  {
+    "seconds": 10,
+    "title": "Review and lock.",
+    "caption": "Name the lie, explain what happened, and cite two or three records.",
+    "voice": "Choose the lie and explain what happened. Cite two or three other records. Review the verdict, then lock it when you’re ready.",
+    "shots": [
+      "verdict-requirements",
+      "review"
+    ]
+  },
+  {
+    "seconds": 9,
+    "title": "Watch the reconstruction.",
+    "caption": "Practice opens right away. The next daily case opens at midnight UTC.",
+    "voice": "Play the timeline and check your score. Practice opens right away. Come back at midnight UTC for the next daily case.",
+    "shots": [
+      "reconstruction",
+      "score"
+    ]
+  }
 ]

@@ -2,7 +2,8 @@
 
 - Devvit app listing: https://developers.reddit.com/apps/faultline-game
 - Development subreddit: https://www.reddit.com/r/faultline_game_dev/
-- December 5 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yd3bvu/
+- December 8 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yfilzm/
+- Find the latest numbered daily: https://www.reddit.com/r/faultline_game_dev/new/
 - Current collaboration test, The Lantern at Window Three: https://www.reddit.com/r/faultline_game_dev/comments/1yd31p6/
 - December 4 daily: https://www.reddit.com/r/faultline_game_dev/comments/1yc9gra/
 - December 3 historical case: https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/

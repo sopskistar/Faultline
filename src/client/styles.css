@@ -80,7 +80,8 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-button:disabled {
+button:disabled,
+button[aria-disabled='true'] {
   background-color: var(--disabled-fill);
   color: var(--disabled-ink);
   cursor: not-allowed;

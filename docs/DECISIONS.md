@@ -25,3 +25,9 @@
 
 - Keep the briefing skippable and put the first action directly after the premise. Use a replayable keyboard-accessible guide and add a player-driven progress rail. The guidance uses evidence the server already authorized and introduces no new game or profile data.
 - Keep the player tutorial as a separate composition with labeled local gameplay. Preserve the original competition edit, its title exports and its explicit approval gate.
+
+## December 8 release
+
+- Keep the assigned record private in an unfinished practice session even after the scheduled archive has filled in the other records. This restores practice sharing for returning players using their existing assignment. Daily and rehearsal release timing is stored and enforced independently.
+- Keep the verdict review control in the focus order and explain every missing requirement before submission. Reveal personalized comparisons only after the server authorizes the reconstruction.
+- Produce a 58-second official demo for Devpost. Use the actual game under Chromium with clearly labeled local fixtures where authenticated hosted footage is unavailable.

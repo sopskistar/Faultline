@@ -1,51 +1,59 @@
-# Devpost draft
+# Faultline · Devpost submission copy
 
-**Faultline**
-*Everyone has a piece of the truth. Nobody has the whole story.*
+**Project name** — Faultline
+**Tagline** — Five fragments. One lie. Find the faultline.
+**Short pitch** — A daily Reddit detective game where different players start with different pieces of evidence. Share clues in the community, build a private theory, and find the one official record that lies.
 
 ## Inspiration
 
-Most daily puzzle games give everyone the same puzzle. Reddit communities are good at sharing different pieces of information, questioning assumptions, and building a story together. Faultline turns that behavior into the puzzle itself.
+In most daily puzzles, everyone starts with the same information. In Reddit discussions, someone usually notices a detail the rest of the thread missed. Faultline turns that exchange into the game itself.
 
 ## What it does
 
-Each daily mystery has five fictional records. One contains a materially false claim. Every player receives one persistent private record, then shares, compares, and discusses evidence in the real Reddit thread. Players independently lock a verdict and support it with evidence. The timed reconstruction explains exactly what happened and updates personal progression. Archive releases ensure a lone investigator can eventually see the complete evidence. An accelerated practice case provides the full loop in one sitting.
+Each day brings a fictional incident told through five official records. One contains a lie. Two investigators can start with different private records, so sharing changes what the rest of the community can read. Investigators compare clues on their personal boards, discuss theories in the original Reddit thread, and independently lock a verdict supported by evidence. The midnight UTC reconstruction explains the lie and scores each verdict. Scheduled Archive Releases keep quieter cases solvable. The practice case runs the complete loop in one sitting.
 
 ## How we built it
 
-Faultline uses React, TypeScript, Vite, Hono, and the official Devvit Web SDK. Devvit provides Reddit identity, scheduling, and Redis. Case definitions and scoring run on the server. The client receives only evidence that it is eligible to show. The app never calls a live language model to decide whether an answer is correct.
+The game runs inside a Reddit Interactive Post using Devvit Web, React, TypeScript, Vite, Hono, and Zod. Devvit supplies Reddit identity, post context, scheduled reconciliation, and installation-scoped Redis. The server authorizes evidence, keeps boards and verdicts private, and computes scores from case-authored proof sets.
 
-## Challenges
+## Challenges we ran into
 
-The initial Vite build accepted source-relative paths for HTML entries, but the Devvit CLI validated them against its output directory. Using the official starter's output-relative names resolved both checks. Sharing and verdict submissions also needed retries that preserve one discovery and one verdict per eligible action. Low-population play needed a separate, clearly attributed archive mechanism.
+An asynchronous game must work for a crowd and for one person arriving at a quiet hour. The archive fills gaps without misattributing automated releases. The verdict flow also has to survive retries and enforce the same deadline for every investigator. Redis transactions protect unique shares, immutable verdicts, and the daily post reservation.
 
-## Accomplishments
+## Accomplishments we’re proud of
 
-The owner verified the signed-in Reddit persistence baseline. Devvit installed and verified the stable development build. The hosted daily flagship, collaboration test and practice posts exist. The private production queue passes structural validation. Tests exercise the case schema, assignment contention, privacy, evidence sharing, objective scoring, retries and practice isolation.
+Two signed-in Reddit accounts received distinct private records on the same hosted collaboration post. One was an ordinary non-moderator. Reddit’s scheduled task opened the December 5 case at 00:00:03 UTC, and installation upgrades retained the active case mapping. The practice loop was exercised in Chromium through evidence sharing, comparison, lock, reconstruction and 100/100 scoring. Local and hosted evidence are recorded separately. [Verification](https://github.com/sopskistar/one-lie/blob/main/docs/VERIFICATION.md)
 
 ## What we learned
 
-The heart of the design is making an initial discrepancy interesting while leaving the individual player with a reason to compare records. Server-authored release and reveal timing supports asynchronous participation without turning the latest comments into an answer key.
+An interesting private clue creates a reason to talk. Clear attribution and actionable verdict guidance let a new investigator understand where evidence came from and what they still need to decide.
 
-## What's next
+## What’s next
 
-Obtain independent regular-user evidence, verify the judge installation and public access, and complete the real-footage demo video. Native flair and Journeys are optional follow-up work.
+Expand the authored mystery calendar and build out more original record illustrations. Run longer community playtests to learn when archive releases best support conversation across time zones.
 
-## Submission checklist
+**Built with** — Reddit Devvit Web, Interactive Posts, Reddit native comments, Devvit Redis and Scheduler, React, TypeScript, Hono, Zod, Vite, Playwright. The video uses Remotion and FFmpeg.
 
-| Asset | Status |
+**Development disclosure** — AI assistance supported implementation, editorial work, and narration. Browser fixture identities in the video are displayed as local test identities.
+
+## Links to paste
+
+| Item | Link |
 |---|---|
-| Unique app link | [Faultline on Devvit](https://developers.reddit.com/apps/faultline-game) |
-| Public source | [Existing GitHub repository](https://github.com/sopskistar/one-lie) |
-| Reddit development venue | [Development subreddit](https://www.reddit.com/r/faultline_game_dev/?playtest=faultline-game) |
-| Training | [Hosted practice post](https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/?playtest=faultline-game) |
-| Hosted daily flagship | [The Empty Frame](https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/) |
-| Public judge venue under 200 members | Hosted Reddit metadata confirmed public with two members on December 4. Await a regular-user gameplay check |
-| Demo video | [Storyboard and real-footage shot list](VIDEO_STORYBOARD.md). Final footage and render pending |
-| Final submission | Owner action before the official deadline |
+| Reddit app listing | https://developers.reddit.com/apps/faultline-game |
+| Public subreddit | https://www.reddit.com/r/faultline_game_dev/ |
+| Playable practice demo post | https://www.reddit.com/r/faultline_game_dev/comments/1ybo9x1/ |
+| December 8 daily | https://www.reddit.com/r/faultline_game_dev/comments/1yfilzm/ |
+| Latest daily navigation | https://www.reddit.com/r/faultline_game_dev/new/ |
+| Historical daily | https://www.reddit.com/r/faultline_game_dev/comments/1ybw7a2/ |
+| Prior hosted collaboration evidence | https://www.reddit.com/r/faultline_game_dev/comments/1yd31p6/ |
+| Public source repository | https://github.com/sopskistar/one-lie |
+| Optional public demo URL | Paste the public URL after uploading `Faultline-Official-Hackathon-Demo.mp4` to an allowed video host. |
 
-Technologies include Reddit Devvit Web, Redis, React, TypeScript, Hono, Vite, Zod, Playwright, Remotion, and FFmpeg.
+## Final checklist
 
-The current links, moderation steps and rules-described private option are in [Judge access](JUDGE_ACCESS.md). Release gates and individual acceptance requirements are in the [traceability matrix](REQUIREMENTS_TRACEABILITY.md). The complete video requires explicit owner authorization after hosted UI review.
-
-The independent player-facing tutorial uses clearly labeled local gameplay and has its own [source and instructions](PLAYER_TUTORIAL.md). The [Start Here draft](START_HERE_DRAFT.md) awaits moderator approval. The competition demo remains separately gated and its opening and closing were kept.
+- Open Devpost with the entrant account, review eligibility and disclosure prompts, and use the fields shown by the signed-in form. The sign-in gate prevented inspection of the actual entrant form.
+- Submit the English description, unique Devvit app link, subreddit, and playable post. The detailed README is in the app root. Add GitHub if the form offers a repository field.
+- Add the official demo if desired. Devpost asks for under one minute and a publicly visible YouTube, Vimeo, Facebook Video, or Youku URL. Do the ordinary-account practice check and keep the game freely accessible through December 16 at 6 p.m. PST.
+- Attach the logo, thumbnail and gameplay screenshots where offered. Use the judge guide to lead reviewers into practice. Target Best Daily Game. Special awards have separate eligibility rules.
+- Submit by **Tuesday, December 8, 2026 at 6 p.m. PST / 9 p.m. EST / December 9 at 02:00 UTC**. [Official rules](https://redditgameofday2026.devpost.com/rules) · [Submission form](https://redditgameofday2026.devpost.com/submissions/new)

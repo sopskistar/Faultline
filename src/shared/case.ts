@@ -47,6 +47,7 @@ export type CaseView = {
   now: number;
   signedIn: boolean;
   assignment?: string;
+  sharedByYou?: boolean;
   evidence: { id: string; source: 'private' | 'shared' | 'archive' | 'locked'; record?: Evidence }[];
   sharedCount: number;
   archiveCount: number;
@@ -62,6 +63,8 @@ export type CaseView = {
     explanation: string;
     scenes: { at: string; title: string; text: string; refs: string[] }[];
     score?: Score;
+    answers?: { question: string; selected: string; correct: string; matched: boolean }[];
+    support?: { selected: string[]; accepted: string[][] };
     aggregate?: { verdicts: number; solved: number };
   };
 };

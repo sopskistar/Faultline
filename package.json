@@ -53,6 +53,9 @@
     "@devvit/cli": {
       "isomorphic-git": "1.38.8",
       "ws": "8.23.0"
+    },
+    "external-editor": {
+      "tmp": "0.2.7"
     }
   }
 }

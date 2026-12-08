@@ -30,6 +30,7 @@ function projectEvidence(position: Position, player: Player | undefined, communi
   return definition.evidence.map((record, index): CaseView['evidence'][number] => {
     const availableAt = releasedAt[index];
     if (community.shared.includes(record.id) || (player?.practiceShared && player.assignment === record.id)) return { id: record.id, source: 'shared', record };
+    if (instance.kind === 'practice' && !revealed && player?.assignment === record.id) return { id: record.id, source: 'private', record };
     if (revealed || (availableAt !== undefined && now >= availableAt)) return { id: record.id, source: 'archive', record };
     if (player?.assignment === record.id) return { id: record.id, source: 'private', record };
     return { id: record.id, source: 'locked' };
@@ -61,6 +62,7 @@ export async function getView(store: Store, position: Position, userId: string |
   if (Number.isFinite(nextArchiveAt)) view.nextArchiveAt = nextArchiveAt;
   if (player) {
     view.assignment = player.assignment;
+    view.sharedByYou = !!(player.discovery || player.practiceShared);
     view.board = player.board;
     view.locked = !!player.verdict;
     if (player.draft) view.draft = player.draft;
@@ -68,7 +70,16 @@ export async function getView(store: Store, position: Position, userId: string |
   if (confirmedReveal(instance, player, now)) {
     const { solution } = definition;
     view.reveal = { lie: solution.lie, claim: solution.claim, explanation: solution.explanation, scenes: solution.scenes };
-    if (player?.score) view.reveal.score = player.score;
+    if (player?.verdict && player.score) {
+      view.reveal.score = player.score;
+      view.reveal.answers = definition.questions.map(({ id, text, options }) => ({
+        question: text,
+        selected: options.find((option) => option.id === player.verdict?.answers[id])?.text ?? '',
+        correct: options.find((option) => option.id === solution.answers[id])?.text ?? '',
+        matched: player.verdict?.answers[id] === solution.answers[id],
+      }));
+      view.reveal.support = { selected: player.verdict.support, accepted: solution.support };
+    }
     if (instance.kind !== 'practice') view.reveal.aggregate = { verdicts: community.verdicts, solved: community.solved };
   }
   return view;
