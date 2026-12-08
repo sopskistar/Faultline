@@ -4,6 +4,8 @@
 **Tagline** — Five fragments. One lie. Find the faultline.
 **Short pitch** — A daily Reddit detective game where different players start with different pieces of evidence. Share clues in the community, build a private theory, and find the one official record that lies.
 
+**Current playable build** — Faultline 0.1.8 is installed in the existing public r/faultline_game_dev subreddit. The updated Lantern practice case includes original location art, visually distinct authorized evidence artifacts, an interactive five-position board, and a navigable reconstruction timeline. The gallery images were captured from the actual 0.1.8 client in Chromium with local game-service fixtures; they are not authenticated Reddit-session screenshots. The two-account hosted sharing result below is a separate tester-confirmed observation.
+
 ## Inspiration
 
 In most daily puzzles, everyone starts with the same information. In Reddit discussions, someone usually notices a detail the rest of the thread missed. Faultline turns that exchange into the game itself.

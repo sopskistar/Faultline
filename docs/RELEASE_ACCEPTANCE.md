@@ -1,5 +1,7 @@
 # Faultline release acceptance · December 8, 2026
 
+**Final submission build.** Faultline 0.1.8 is installed on the same public test subreddit. The Devvit installation listing confirms the version, and its upgrade log reused December 8’s post `t3_1yfilzm` with no Redis migration or reset. The 0.1.8 local Chromium run passed the complete practice flow, including immediate reconstruction and 100/100 scoring. The older owner-confirmed two-account collaboration acceptance remains unchanged. The 0.1.8 visual gallery uses actual rendered local gameplay; signed-in hosted visual acceptance is still an owner check. [Final screenshots](SCREENSHOTS.md) · [Verification](VERIFICATION.md)
+
 ## Deployed and locally verified
 
 Faultline 0.1.6 is installed on the original subreddit. Version 0.1.5 delivered the gameplay fixes and supported the fresh hosted acceptance. Version 0.1.6 adds the cinematic dossier pass. It started from Commit `9817744` and Devvit 0.1.4. At 10:16:20 UTC the upgrade kept December 8’s daily post ID and confirmed public access with two members. The source build, documentation, videos, and submission copy are in the same project. [Release evidence](VERIFICATION.md) · [Master requirements](REQUIREMENTS_TRACEABILITY.md)
